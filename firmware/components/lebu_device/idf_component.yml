@@ -1,0 +1,3 @@
+dependencies:
+  mosaico_nand_storage:
+    path: ${MOSAICO_WORKSPACE}/submodule/esp-mosaico-bsp/components/mosaico_nand_storage

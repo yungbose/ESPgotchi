@@ -1,0 +1,8 @@
+{
+  "schema": "raylib-lite-game-sim/v1",
+  "sources": [
+    "main/game_entry.c",
+    "components/lebu_app/lebu_app.c",
+    "components/lebu_core/src/raster.c"
+  ]
+}
