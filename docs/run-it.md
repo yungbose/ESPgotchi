@@ -3,6 +3,7 @@
 - [Without the device](#without-the-device): a film of the real code, about ten seconds after you have cloned it
 - [On an ESP-Mosaico](#on-an-esp-mosaico): from a bare computer to a dog on your desk
 - [What to try](#what-to-try): every gesture
+- [Other boards](#other-boards): not yet, and what it would take
 - [When it goes wrong](#when-it-goes-wrong)
 
 ## Without the device
@@ -172,6 +173,45 @@ It takes a minute or two. The app checks the file at its next start and swaps it
 | press and hold on her | goes back into the LCD |
 
 **The AI button:** a short press puts her back in the LCD. Hold it for two seconds and she runs through everything by herself, over and over, until you touch her.
+
+## Other boards
+
+It runs on the ESP-Mosaico and nothing else. Nobody has tried another board. This is what a port means, for somebody who would like to be first.
+
+**What stays.** [`lebu_core`](../firmware/components/lebu_core): the dog, her physics, the drawing and the mixing of the sound. It is plain C that knows no hardware, and the desktop preview runs the same files.
+
+**What you write again.** [`lebu_device`](../firmware/components/lebu_device) (motion, second core, decoder, sound, vibration, storage), [`lebu_app`](../firmware/components/lebu_app) (joins it to the screen and the touch), and [`firmware/shared`](../firmware/shared), Espressif's board support for the Mosaico.
+
+**What the core asks for:**
+
+| | How much | Where that comes from |
+|---|---|---|
+| Screen | 480 × 480, 16-bit colour. The size is written into the core in many places: the LCD, the glass, the touch zones, the edge she hangs from, the slime, and every rendered picture. On a larger screen, put her in the middle. On a smaller one, draw at 480 and shrink | the code |
+| Memory for pictures | 10 MB on the Mosaico. On a desktop, the core pack still played well with 3 MB and fell apart at 1. The full pack wanted 8, and on the Mosaico it has 11 MB more to keep its files at hand, because the storage chip is slow | measured; 3, 1 and 8 only on a desktop, where decoding takes no time |
+| Memory besides | 3.2 MB for everything else in the core, and 1.4 MB for three frames | counted on a desktop |
+| Artwork | 4.7 MB for the starter, which has no sounds; 10.8 MB for the core pack; 27.6 MB more for the full one, which needs storage of its own | the files |
+| A JPEG decoder | a picture of 336 × 416 took 3.1 ms for colour and 1.8 ms for transparency. She plays 20 pictures a second from the core pack and 30 from the full one | measured on the device |
+| Two cores | not required: `both` in [`lebu.h`](../firmware/components/lebu_core/include/lebu.h) may be left out, and the work is done in turn. On the Mosaico 1,489 cubes took 11.9 ms on two cores and 14.3 on one | measured on the device |
+| Motion | acceleration and turning speed, 100 times a second. Without the turning speed she cannot tell a shake from a tilt | the code |
+| Touch, speaker, microphone, vibration | touch for stroking, feeding and the rest. She can do without the others | the code |
+
+**Which chips look possible.** The left side is Espressif's data. The right side is an estimate, and nobody has tried it.
+
+| Chip | Espressif says | We would guess |
+|---|---|---|
+| ESP32-S31, the Mosaico's | two cores at 320 MHz, JPEG in hardware | it works |
+| [ESP32-P4](https://www.espressif.com/en/products/socs/esp32-p4) | two cores at up to 400 MHz, JPEG in hardware, 16 or 32 MB of PSRAM in the package | **the one to try.** All of her, with 32 MB. ESP-IDF drives its decoder through the same calls that `device_jpeg()` makes |
+| [ESP32-S3](https://www.espressif.com/en/products/socs/esp32-s3) | two cores at 240 MHz, no JPEG hardware, up to 16 MB of PSRAM | the pixels and the blocks, perhaps. Not the fur as it is: [Espressif's software decoder](https://github.com/espressif/esp-adf-libs/tree/master/esp_new_jpeg) does 36 pictures a second at 480 × 320, about 28 ms each, before the transparency and before anything is drawn. The engine used here comes with board support for the ESP32-S3-BOX-3, whose screen is 320 × 240 |
+| ESP32, S2, C3, C5, C6, H2 | one core or an older one, no JPEG hardware, little or no PSRAM | no |
+
+**Where to start:**
+
+1. Get the [preview](#without-the-device) running, so that you know what right looks like.
+2. Read [`lebu_device.h`](../firmware/components/lebu_device/include/lebu_device.h). With [`lebu_sound.h`](../firmware/components/lebu_device/include/lebu_sound.h) it is the list of what you have to write, on two short pages. `lebu_app.c` shows how it is called.
+3. Begin with the pixel dog: a screen, `lebu_create()` with `art/starter.pak`, `lebu_tick()`, `lebu_draw()`. Then motion, and the blocks. Fur last.
+4. Before you go far, measure. [`lebu_bench`](../firmware/components/lebu_bench) draws the cubes, hairs and pictures behind the numbers in [measurements.md](measurements.md).
+
+If you try, [open an issue](../../../issues) and say how far you got, even if it is not far. A frame rate from a second chip would be worth having here.
 
 ## When it goes wrong
 

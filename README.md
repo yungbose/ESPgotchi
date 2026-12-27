@@ -94,6 +94,8 @@ About ten seconds later there is a film of the app in `build/preview/heard.mp4`,
 
 **On an ESP-Mosaico**, you need Espressif's toolkit and two artwork files from the [releases page](../../releases/latest). [Step by step](docs/run-it.md#on-an-esp-mosaico).
 
+**On another ESP board?** Not yet: it runs on the ESP-Mosaico only. The dog herself is plain C and knows nothing of the hardware, so she can be moved, and an ESP32-P4 board looks like the best place to try. [What a port needs](docs/run-it.md#other-boards).
+
 ## Make something else with it
 
 | You want to | Start here |
