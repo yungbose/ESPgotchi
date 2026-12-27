@@ -70,7 +70,7 @@ Demo mode on loop with the larger pack read from the storage chip, `tools/device
 - **Not quite met: "no frame over 60 ms".** About 70,000 frames, 18 over: 13 of 21,429 in fur (worst 103.5 ms), 3 of 5,262 while stroking (67.8 ms), 2 of 968 in the push (117.6 ms). Every phase met its frame rate. Some of these are from before the 30 minutes, when remote commands started the demo; two of the 20 s samples inside it had one, 66 and 68 ms. In one single loop just before, none.
 - Late pictures: 2,429 of 21,429 frames in fur while turning, 251 in the curl. She holds the picture before, so it shows as a coarser turn and not as a jump.
 
-## Lebu at the glass, first install (26 Dec 2026, 18:00)
+## Lēbu at the glass, first install (26 Dec 2026, 18:00)
 New look, all new moments, artwork of 19.1 MB on the storage chip with the first lick (30 pictures). One demo of 100 s, `python3 tools/phases.py 100`. Every phase met its floor and no frame was over 60 ms.
 
 | Phase | fps | Floor | Worst ms | Draw ms | Late |

@@ -32,7 +32,7 @@ In both pictures the device is tipped by 14 degrees. The number is 35 on the lef
 
 ## 2. The colour of the blocks
 
-The colours are in two places. Lebu's fur is nearly black, so her loose blocks are painted brighter than the block dog, or you would not see them on the black screen.
+The colours are in two places. Lēbu's fur is nearly black, so her loose blocks are painted brighter than the block dog, or you would not see them on the black screen.
 
 | Which | Where | What |
 |---|---|---|
@@ -68,11 +68,11 @@ python3 tools/sprite_c.py
 
 Each dark cell becomes one loose block, and there is room for 640. This is a cat, with the colours from step 2:
 
-![A pixel cat in the LCD, ginger and white blocks spilling out, and Lebu in her own fur.](pictures/yours-pixels.webp)
+![A pixel cat in the LCD, ginger and white blocks spilling out, and Lēbu in her own fur.](pictures/yours-pixels.webp)
 
-Once the fur comes she is still Lebu, which step 7 deals with.
+Once the fur comes she is still Lēbu, which step 7 deals with.
 
-*Tests:* `test_lcd` compares the screen with a stored picture of Lebu, and `test_rattle` and `test_ragdoll` rely on the position of some of her pixels, so all three fail for another drawing.
+*Tests:* `test_lcd` compares the screen with a stored picture of Lēbu, and `test_rattle` and `test_ragdoll` rely on the position of some of her pixels, so all three fail for another drawing.
 
 ## 4. A sound
 
@@ -136,7 +136,7 @@ def dance(f):
 5. **Watch it**: `printf '0 state 3\n0.4 move 14\n2.4 end\n' | tools/preview.sh build/dance.pak build/dancing`.
 6. **Give it a reason**: in `touched()` in `lebu.c`, find the line for the gesture you want and make it call `l_ask(l, M_DANCE)`.
 
-![Lebu dancing: her weight on one side, then the other, with her eyes half shut.](pictures/yours-dance.webp)
+![Lēbu dancing: her weight on one side, then the other, with her eyes half shut.](pictures/yours-dance.webp)
 
 *Tests:* `test_glass` fails until the demo of step 5 shows the new move too.
 
@@ -146,9 +146,9 @@ You can avoid the C by replacing a move that exists. Render your frames under it
 
 For another dog, follow [Your own dog](your-dog.md).
 
-For any other animal, start with the blocks, because you can see them without Blender. If you write a card that removes Lebu's long ear hair (`drape=[]`) and stands her ears up, you get a cat:
+For any other animal, start with the blocks, because you can see them without Blender. If you write a card that removes Lēbu's long ear hair (`drape=[]`) and stands her ears up, you get a cat:
 
-![A ginger block cat whose fur comes in as Lebu, a black and white dog.](pictures/yours-cat.webp)
+![A ginger block cat whose fur comes in as Lēbu, a black and white dog.](pictures/yours-cat.webp)
 
 ```python
 # design/dogs/mycat.py
@@ -162,7 +162,7 @@ DOG=mycat python3 tools/repack.py art/starter.pak build/cat.pak --blocks
 tools/preview.sh build/cat.pak
 ```
 
-The fur stays Lebu's until you render your own, and a furry cat needs changes to the scripts as well as a card. Its flat face means new numbers in `lips()`, in the nose in [`dress.py`](../design/dress.py) and in the eyelids. It also needs slit pupils, a long thin tail (in the shape and in `weights()`), and some moves of its own. A rabbit would need a different skeleton for its hind legs. Plan on several days.
+The fur stays Lēbu's until you render your own, and a furry cat needs changes to the scripts as well as a card. Its flat face means new numbers in `lips()`, in the nose in [`dress.py`](../design/dress.py) and in the eyelids. It also needs slit pupils, a long thin tail (in the shape and in `weights()`), and some moves of its own. A rabbit would need a different skeleton for its hind legs. Plan on several days.
 
 You would not have to change the app for this. It plays whatever pictures, blocks and hairs it finds in the pack, and [`docs/contracts.md`](contracts.md) describes the format.
 

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="pictures/dogs-still.webp">
-  <img src="pictures/dogs.webp" width="680" alt="Four dogs tilt their heads together: Lebu, a caramel dog with hanging ears, a white one with black patches, and a grey wiry one.">
+  <img src="pictures/dogs.webp" width="680" alt="Four dogs tilt their heads together: Lēbu, a caramel dog with hanging ears, a white one with black patches, and a grey wiry one.">
 </picture>
 
 You can put your own dog in the app without knowing how to model. You take about ten photos, a coding agent does the drawing, and you tell it where the likeness is off. Allow an evening of looking and correcting, plus about two hours in which your computer renders by itself.
@@ -44,7 +44,7 @@ Ask your dog to sit, and get down until the camera is as high as its eyes. Stand
 |---|---|---|
 | 7, 8 | both three-quarter views from the front | how it all fits together. You will compare the drafts with these |
 | 9 | the ears when something interesting happens | how the ears stand when your dog is alert. The other photos show them relaxed |
-| 10 | the front legs and paws | socks, toes, and whether the legs match. Lebu's do not |
+| 10 | the front legs and paws | socks, toes, and whether the legs match. Lēbu's do not |
 | 11 | the tail | its length, its curl, and the colour of the tip |
 
 Take plenty and keep the best of each. Put them in `my-dog/photos` as JPEG or PNG files. Git ignores that folder, so you cannot commit them by accident.
@@ -57,7 +57,7 @@ Take plenty and keep the best of each. Put them in `my-dog/photos` as JPEG or PN
 
 ## What you change, and what you keep
 
-Lebu's looks are described in one file, which we call her card: [`design/dogs/lebu.py`](../design/dogs/lebu.py). The three made-up dogs have cards too. Theirs are shorter, because a card only lists the differences from hers: [`caramel.py`](../design/dogs/caramel.py), [`patch.py`](../design/dogs/patch.py), [`bristle.py`](../design/dogs/bristle.py).
+Lēbu's looks are described in one file, which we call her card: [`design/dogs/lebu.py`](../design/dogs/lebu.py). The three made-up dogs have cards too. Theirs are shorter, because a card only lists the differences from hers: [`caramel.py`](../design/dogs/caramel.py), [`patch.py`](../design/dogs/patch.py), [`bristle.py`](../design/dogs/bristle.py).
 
 | On the card | In words |
 |---|---|
@@ -71,9 +71,9 @@ Lebu's looks are described in one file, which we call her card: [`design/dogs/le
 
 The pixel dog is a drawing in a text file beside the card, `design/dogs/NAME.txt`.
 
-Everything else stays as it is. All the dogs share one skeleton, so your dog can do what Lebu does, and the blocks turn into fur in the right place because both are made from the same card.
+Everything else stays as it is. All the dogs share one skeleton, so your dog can do what Lēbu does, and the blocks turn into fur in the right place because both are made from the same card.
 
-The movements were made to Lebu's measurements, so look closely wherever your dog touches something. Its paws may stop short of the glass, or a long nose may go through it. The prompt lists the poses to check, and `design/sheet.py --poses` draws them on one sheet:
+The movements were made to Lēbu's measurements, so look closely wherever your dog touches something. Its paws may stop short of the glass, or a long nose may go through it. The prompt lists the poses to check, and `design/sheet.py --poses` draws them on one sheet:
 
 ![Caramel in the twelve poses to check, from leaning into a hand to hanging from the frame.](pictures/dog-poses.webp)
 
@@ -103,4 +103,4 @@ Your dog will be about 340 pixels high on a small screen, so aim for a good cari
 
 ## Yours
 
-The dog you make from your photographs is yours to enjoy, film and share. It is built on Lebu's model, so it comes under the same terms as she does, [CC BY-NC-SA 4.0](../LICENSING.md): give credit, and don't sell it. If you post it, please show us.
+The dog you make from your photographs is yours to enjoy, film and share. It is built on Lēbu's model, so it comes under the same terms as she does, [CC BY-NC-SA 4.0](../LICENSING.md): give credit, and don't sell it. If you post it, please show us.

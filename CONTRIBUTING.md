@@ -5,7 +5,7 @@ We welcome bug reports, fixes, clearer wording and measurements from other board
 ## Before you open a pull request
 
 - If the change is small and clear, send it.
-- If it changes how Lebu looks, moves, sounds or feels, open an issue first and add a film. Raunaq Bose decides those. For [a dog of your own](docs/your-dog.md), work in your own fork.
+- If it changes how Lēbu looks, moves, sounds or feels, open an issue first and add a film. Raunaq Bose decides those. For [a dog of your own](docs/your-dog.md), work in your own fork.
 - If it touches the engine, read the rules in [AGENTS.md](AGENTS.md) first. They apply to people as well as to coding agents.
 
 For each pull request:

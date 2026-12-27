@@ -1,6 +1,6 @@
 # How it was made
 
-Raunaq Bose made ESPgotchi in three days in December 2026 by directing AI models. The models wrote the code and modelled the dog in Blender. Raunaq Bose chose between their versions, tried each one by hand, and sent most of them back. Lebu is Raunaq Bose's real chihuahua.
+Raunaq Bose made ESPgotchi in three days in December 2026 by directing AI models. The models wrote the code and modelled the dog in Blender. Raunaq Bose chose between their versions, tried each one by hand, and sent most of them back. Lēbu is Raunaq Bose's real chihuahua.
 
 ## Who did what
 
@@ -10,7 +10,7 @@ Raunaq Bose made ESPgotchi in three days in December 2026 by directing AI models
 | The next version's engine: the slime, breath and paw marks on the glass; hanging, swinging, and the picture turned to any angle; her visit to the glass and her moods; artwork larger than memory; the slime her tongue flings off, the blocks knocked loose at an edge, the app that joins it all, its demo and its measurements | **GPT-6.3 Astra**, through Codex, in twenty-two jobs. Claude wrote a first working version of most parts, while Astra could not start on that computer. Astra then took each one over, found real faults (two cores writing into each other's rows, a page of memory reused while it was being read), and rewrote what it judged worth rewriting |
 | How she is shaken, and how she sounds: telling a shake from a tilt, blocks that stay loose while you play, the floppy dog, the heap she lands in, the block left behind; and the sound player with 28 voices and a small room | **GPT-6.3 Astra**, through Codex, in two more jobs, which makes thirty-five. After Raunaq Bose had tried it by hand, Claude retuned her throws, her slide from corner to corner, her glances and her sleep |
 | Tests of those parts | mostly **Claude Sonnet**, from the written design, before the code. Astra added more |
-| The Blender model of Lebu, her coat and her movement; how the parts join; the opening; what was measured and fixed on the device | **Claude Opus 5.6**, through Claude Code |
+| The Blender model of Lēbu, her coat and her movement; how the parts join; the opening; what was measured and fixed on the device | **Claude Opus 5.6**, through Claude Code |
 | Direction, taste and the real dog | **Raunaq Bose** |
 
 Each job started from a one-page brief that gave its purpose, its limits, its interface and its tests. Up to four jobs ran at once, each in its own copy of the repository. When a job was finished, a model that had not written it reviewed the code with fuzzing and sanitisers.
@@ -24,8 +24,8 @@ A pixel shadow of her stayed on the LCD while she was out, and it looked like a 
 
 ### Her looks
 - The mouth took the longest. Curved up it looked smug and curved down it looked grumpy, and in the end a short, nearly flat line low on the muzzle was right.
-- With bold freckles she looked like a Dalmatian. Lebu's are fine, like salt and pepper.
-- The first nose was a shiny oval. Lebu's is squarer, matt and charcoal, and it took a view from the side to see what was wrong.
+- With bold freckles she looked like a Dalmatian. Lēbu's are fine, like salt and pepper.
+- The first nose was a shiny oval. Lēbu's is squarer, matt and charcoal, and it took a view from the side to see what was wrong.
 - Long fur all the way up the ears made them look like feather dusters. The long hair now grows only from the base.
 - White had spread over her shoulders and both front legs. It belongs on a narrow bib, one front leg from the elbow down, and the toes.
 - Her worried face, with flat ears and a sideways look, turned out to be the most like her.

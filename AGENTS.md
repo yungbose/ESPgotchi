@@ -30,7 +30,7 @@ After any change to what is drawn, take shots and look at them, because the test
 - A function that draws is called twice at once, with different rows. It reads the state and never changes it.
 - How it feels in the hand is set in `motion_tuning.h` and nowhere else.
 - Anything wet comes from `wet.c`, never from the artwork.
-- If a test looks wrong, say so. Do not bend the code or the test to make it pass. Tests that hold Lebu's own pixels or feel are listed in `docs/make-it-yours.md`.
+- If a test looks wrong, say so. Do not bend the code or the test to make it pass. Tests that hold Lēbu's own pixels or feel are listed in `docs/make-it-yours.md`.
 - Do not claim a frame rate that was not measured on the device.
 - UK English in comments, docs and on the screen.
 
