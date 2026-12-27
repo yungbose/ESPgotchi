@@ -9,9 +9,9 @@
   </picture>
 </p>
 
-**A Tamagotchi of our dog, except she can break out of the screen.**
+**A Tamagotchi of my dog Lēbu: a classic with a twist, because she can break out of the screen.**
 
-My fiancé got a Tamagotchi for Christmas, so I made one of our dog, Lebu. She starts as pixels in a little retro screen. Shake her and she tumbles out of it, picks herself up and turns furry. Then you can stroke her, feed her, rub her belly and tuck her in.
+My fiancé got a Tamagotchi for Christmas, which made me want one of our own dog. Lēbu starts as pixels in a little retro screen. Shake her and she tumbles out of it, picks herself up and turns furry. Then you can stroke her, feed her, rub her belly and tuck her in.
 
 Every so often she trots up and licks the glass, and you have to wipe the spit off with your finger. Turn your sound on for that one. You can [put your own dog in there](#make-it-your-own-dog) too.
 
@@ -43,15 +43,15 @@ She also gives you her paw, spins, and [does a few other things](docs/run-it.md#
 <p align="center">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/dogs-still.webp">
-  <img src="docs/pictures/dogs.webp" width="400" alt="Four dogs tilt their heads together: Lebu, who is black and white with long hair on her ears; a caramel dog with hanging ears; a white one with black patches and tan eyebrows; a grey, wiry one with a beard.">
+  <img src="docs/pictures/dogs.webp" width="400" alt="Four dogs tilt their heads together: Lēbu, who is black and white with long hair on her ears; a caramel dog with hanging ears; a white one with black patches and tan eyebrows; a grey, wiry one with a beard.">
 </picture>
 </p>
 
-The other three were invented to see whether Lebu's tricks would work on other dogs. If you want your dog in there, send some pictures to [@yungbose on X](https://x.com/yungbose). To do it yourself, give [about ten photos](docs/your-dog.md) and [this prompt](docs/your-dog-prompt.md) to a coding agent such as Claude Code or Codex, and expect to spend an evening telling it that the ears are wrong.
+The other three were invented to see whether Lēbu's tricks would work on other dogs. If you want your dog in there, send some pictures to [@yungbose on X](https://x.com/yungbose). To do it yourself, give [about ten photos](docs/your-dog.md) and [this prompt](docs/your-dog-prompt.md) to a coding agent such as Claude Code or Codex, and expect to spend an evening telling it that the ears are wrong.
 
 ## Get her running
 
-Lebu is a free app for the [ESP-Mosaico](https://github.com/esp-mosaico/esp-mosaico-vibe), a small touch screen made by Espressif that you buy separately. [Installing her](docs/run-it.md#on-an-esp-mosaico) takes some experience with a command line. If you don't have one, you can [watch the film](docs/film.mp4) or make a short one of your own.
+Lēbu is a free app for the [ESP-Mosaico](https://github.com/esp-mosaico/esp-mosaico-vibe), a small touch screen made by Espressif that you buy separately. [Installing her](docs/run-it.md#on-an-esp-mosaico) takes some experience with a command line. If you don't have one, you can [watch the film](docs/film.mp4) or make a short one of your own.
 
 <details>
 <summary>Film her on a Mac or Linux computer</summary>
@@ -74,6 +74,6 @@ The guides cover [changing her](docs/make-it-yours.md) looks, sounds and moves, 
 
 ## Licence and credits
 
-The code is open source under [Apache-2.0](LICENSE), and you may sell what you build with it. Lebu, her films and her sounds are [CC BY-NC-SA 4.0](LICENSE-ARTWORK), so share and remix them with credit, but please don't sell her. [Which file is which](LICENSING.md).
+The code is open source under [Apache-2.0](LICENSE), and you may sell what you build with it. Lēbu, her films and her sounds are [CC BY-NC-SA 4.0](LICENSE-ARTWORK), so share and remix them with credit, but please don't sell her. [Which file is which](LICENSING.md).
 
-Made by [Raunaq Bose](https://x.com/yungbose) with two AI models: GPT-6.3 Astra wrote most of the engine, and Claude Opus 5.6 modelled Lebu from photos and put it all together. Espressif makes the ESP-Mosaico and has no part in this project. Tamagotchi is a trademark of Bandai, who have no part in it either.
+Made by [Raunaq Bose](https://x.com/yungbose) with two AI models: GPT-6.3 Astra wrote most of the engine, and Claude Opus 5.6 modelled Lēbu from photos and put it all together. Espressif makes the ESP-Mosaico and has no part in this project. Tamagotchi is a trademark of Bandai, who have no part in it either.
