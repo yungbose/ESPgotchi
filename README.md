@@ -9,7 +9,11 @@
   </picture>
 </p>
 
-Lebu is a virtual pet based on a real chihuahua, and she lives in a little screen that you hold in your hand. You can stroke her, feed her and put her to bed, and every so often she trots up and licks the glass, which you then have to wipe.
+**A Tamagotchi of our dog, except she can break out of the screen.**
+
+My fiancé got a Tamagotchi for Christmas, so I made one of our dog, Lebu. She starts as pixels in a little retro screen. Shake her and she tumbles out of it, picks herself up and turns furry. Then you can stroke her, feed her, rub her belly and tuck her in.
+
+Every so often she trots up and licks the glass, and you have to wipe the spit off with your finger. Turn your sound on for that one. You can [put your own dog in there](#make-it-your-own-dog) too.
 
 [Watch her with the sound on](docs/film.mp4) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
 
@@ -72,4 +76,4 @@ The guides cover [changing her](docs/make-it-yours.md) looks, sounds and moves, 
 
 The code is open source under [Apache-2.0](LICENSE), and you may sell what you build with it. Lebu, her films and her sounds are [CC BY-NC-SA 4.0](LICENSE-ARTWORK), so share and remix them with credit, but please don't sell her. [Which file is which](LICENSING.md).
 
-Made by [Raunaq Bose](https://x.com/yungbose) with two AI models: GPT-6.3 Astra wrote most of the engine, and Claude Opus 5.6 modelled Lebu from photos and put it all together. Espressif makes the ESP-Mosaico and has no part in this. Inspired by the virtual pets of the 1990s.
+Made by [Raunaq Bose](https://x.com/yungbose) with two AI models: GPT-6.3 Astra wrote most of the engine, and Claude Opus 5.6 modelled Lebu from photos and put it all together. Espressif makes the ESP-Mosaico and has no part in this project. Tamagotchi is a trademark of Bandai, who have no part in it either.
