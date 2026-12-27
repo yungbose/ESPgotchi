@@ -151,6 +151,9 @@ int main(int argc, char **argv)
         if (late > latest) latest = late;
         if ((int)i.state != state) { state = i.state; fprintf(stderr, "%6.2f s  state %d, %s\n", t, state, (const char *[]){"in the LCD", "shaken loose", "blocks", "furry"}[state]); }
         box_t box = lebu_draw(l, fb[k % 3]);
+#ifdef AFTER_DRAW       /* tools/take_apart.c looks at how the frame was made */
+        AFTER_DRAW(l, k, argv[2]);
+#endif
         /* Copy only what the app says has changed, as the panel does: a wrong box shows up as leftovers. */
         for (int y = box.y0; y < box.y1; y++) memcpy(shown + y * 480 + box.x0, fb[k % 3] + y * 480 + box.x0, (size_t)(box.x1 - box.x0) * 2);
         fwrite(shown, 2, 480 * 480, stdout);

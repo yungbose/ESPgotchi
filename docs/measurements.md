@@ -119,7 +119,7 @@ Nearest picture first, the newest ready one shown, the look on twos; flying slim
 ## After a test by hand (27 Dec 2026, 00:58)
 **The test by hand first** (26 Dec, 22:29 to 23:49, the build before this one): over 80 minutes on one start with no crash. In the first 31 minutes 92,071 frames, three over 60 ms: one while stroking (67.5 ms), two in the lick (67.5 ms).
 
-The stroke's slow frame came from the hair: 3,591 live hairs cost 8 ms a tick on one core, and a late frame ran two ticks. Now they move once a frame, on both cores.
+The stroke's slow frame came from the hair: 3,591 live hair segments (1,197 hairs) cost 8 ms a tick on one core, and a late frame ran two ticks. Now they move once a frame, on both cores.
 
 | Slowest frames of a stroke, us | tick | prepare | top half | bottom half |
 |---|---|---|---|---|

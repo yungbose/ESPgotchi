@@ -73,9 +73,19 @@ tools/preview.sh
 
 ## For builders
 
-The Mosaico has no 3D graphics hardware, so the app draws the blocks, the moving hair and the lick marks in C on the main processor, at 29 to 60 frames a second. Her fur was rendered in Blender. The loops above were filmed from the same code.
+<table align="left"><tr><td width="370">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/layers-still.webp"><img src="docs/pictures/layers.webp" width="370" alt="A finger strokes the furry dog behind a slimy screen. The device turns and the picture comes apart into panes floating one in front of another: the LCD, her shadow, her tail, her body, the moving hair, the slime and the finger. They go on moving, then close up again."></picture>
+<br>Her body and tail were rendered beforehand in Blender, and the app draws the other four layers live, in C. <a href="docs/how-it-works.md#a-frame-layer-by-layer">See how they fit together</a>.
+</td></tr></table>
+<table align="left"><tr><td width="370">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/score-still.webp"><img src="docs/pictures/score.webp" width="370" alt="Loose blocks pour from side to side in a tilting device. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks fall to the left of the screen, high ones when they fall to the right."></picture>
+<br>Each lit block plays one of 24 bead sounds, and some add a note, low on the left of the screen and high on the right. <a href="docs/how-it-works.md#7-many-small-sounds">See how they are chosen</a>.
+</td></tr></table>
+<br clear="left">
 
-The guides cover [changing her](docs/make-it-yours.md) looks, sounds and moves, [how it works](docs/how-it-works.md) during one shake, [problems on the Mosaico](docs/field-guide.md) and their fixes, what [another board](docs/run-it.md#other-boards) would need, and [how it was made](docs/how-it-was-made.md). Coding agents should start with [AGENTS.md](AGENTS.md).
+The Mosaico has no 3D graphics hardware, so the app draws each frame on the main processor, 29 to 60 times a second, while the chip's JPEG decoder unpacks her fur. [How it works](docs/how-it-works.md) follows one shake through the app, and the [field guide](docs/field-guide.md) lists the problems we met on the device.
+
+You can also [change her](docs/make-it-yours.md) looks, sounds and moves, [move her to another board](docs/run-it.md#other-boards), or read [how she was made](docs/how-it-was-made.md). Coding agents should start with [AGENTS.md](AGENTS.md).
 
 ## Licence and credits
 

@@ -1,0 +1,8 @@
+# Loose blocks, tipped to one side and then the other. The loop is from 4.6 to 8.6 s: they lie almost still at both ends. With longer
+# rests she would start to put herself together again.
+0 state 1
+2.6 roll -60 .7
+4.6 roll 60 .7
+6.6 roll -60 .7
+8.6 roll 60 .7
+10 end

@@ -1,6 +1,6 @@
 # How it works
 
-This page is for people who build things. It follows one shake through the app, and then explains eight techniques you can use in a project of your own. The chip has two cores at 320 MHz, 32 MB of memory and no 3D graphics hardware. The numbers were taken on the device and come from [measurements.md](measurements.md), unless the text says otherwise.
+This page is for people who build things. It follows one shake through the app, takes [one frame apart](#a-frame-layer-by-layer), and then explains eight techniques you can use in a project of your own. The chip has two cores at 320 MHz, 32 MB of memory and no 3D graphics hardware. The numbers were taken on the device and come from [measurements.md](measurements.md), unless the text says otherwise.
 
 <img src="pictures/one-shake.svg" width="560" alt="A shake travels from the motion sensor, read 100 times a second, to a test that tells a shake from a tilt, to 524 loose blocks. From there it goes two ways. To the glass: 13.5 milliseconds to draw on two cores, 23 to 34 to send, 42.5 pictures a second. To the ear: the four hardest hits of each step, 28 voices, no gaps in 30 minutes.">
 
@@ -12,6 +12,25 @@ This page is for people who build things. It follows one shake through the app, 
 6. [Telling a shake from a tilt](#6-telling-a-shake-from-a-tilt)
 7. [Many small sounds](#7-many-small-sounds)
 8. [A recorded hand on a desktop](#8-a-recorded-hand-on-a-desktop)
+
+## A frame, layer by layer
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="pictures/layers-still.webp"><img src="pictures/layers.webp" width="400" alt="A finger strokes the furry dog behind a slimy screen. The device turns and the picture comes apart into panes floating one in front of another: the LCD, her shadow, her tail, her body, the moving hair, the slime and the finger. They go on moving, then close up again."></picture>
+
+While you stroke her behind a slimy screen, `lebu_draw()` in [`lebu.c`](../firmware/components/lebu_core/src/lebu.c) builds each frame from the back to the front:
+
+| Layer | Where it comes from |
+|---|---|
+| the LCD | drawn live by `lcd.c`, except where her body will cover it, with a warm glow on the floor in front |
+| her shadow | made from the outline of the pictures in front of it, so it moves when she does |
+| her tail | a picture rendered in Blender, chosen for the angle of the wag |
+| her body | a picture rendered in Blender, bent a little so that she breathes and leans between two poses |
+| the moving hair | up to 1,197 hairs, drawn live where your finger has been ([section 4](#4-hair-under-a-finger)) |
+| the slime | drawn live over all of it ([section 5](#5-slime-that-bends-the-picture)) |
+
+The hearts that float up go between the hair and the slime. In the picture they share a pane with the hair.
+
+[`tools/take_apart.c`](../tools/take_apart.c) made these layers with the app's own functions. It draws the tail, the body, the hair and the slime twice, over black and over white, and the difference shows how much each covers. The shadow is the difference between the LCD with it and without it. Put together again, the layers differ from the app's frame by less than half a step in 255 on average, measured where there is no slime. The slime is the exception, because a layer on its own has nothing behind it to bend. The panes and the dark patches behind the slime were added so that you can see it, and the picture plays at half speed while it is apart.
 
 ## 1. One model for the blocks and the fur
 
@@ -55,7 +74,7 @@ This chip cannot move a whole coat, so the app moves only the hair you touch. We
 
 The light on a hair depends on the way it lies, so her coat changes its shine as you brush it.
 
-The only slow frames in a long stroke came from this. With 3,591 hairs moving, a step cost 8 ms on one core, and a late frame ran two steps, which made the next frame late too. The hairs now move once a frame, on both cores.
+The only slow frames in a long stroke came from this. With 1,197 hairs moving, a step cost 8 ms on one core, and a late frame ran two steps, which made the next frame late too. The hairs now move once a frame, on both cores.
 
 The code is in [`hair.c`](../firmware/components/lebu_core/src/hair.c).
 
@@ -81,15 +100,15 @@ The code is in [`motion.c`](../firmware/components/lebu_core/src/motion.c), and 
 
 ## 7. Many small sounds
 
-<img src="pictures/pour.webp" width="300" alt="Loose blocks pour from one side of the tilted device to the other.">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="pictures/score-still.webp"><img src="pictures/score.webp" width="400" alt="Loose blocks pour from side to side in a tilting device. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks fall to the left of the screen, high ones when they fall to the right."></picture>
 
 The blocks touch each other thousands of times a second. In the first version they made at most 25 clicks a second, from four samples in a fixed order, and it sounded cheap.
 
-The physics now reports its four hardest hits at each step, and the mixer can turn each into the sound of a bead. There are eight sizes of bead in three versions each, played at slightly different pitches. The hardest hit sometimes gets a soft note, which is lower on the left of the screen and higher on the right. Up to 28 sounds play at once through a short echo that makes them seem to come from one small box.
+The physics now reports its four hardest hits at each step, and the mixer can turn each into the sound of a bead. There are eight sizes of bead in three versions each, played at slightly different pitches. The hardest hit sometimes gets a soft note, which is lower on the left of the screen and higher on the right. In the picture, a dark square is a note and a pale one is a bead. There is room for 28 sounds at once, and they go through a short echo that makes them seem to come from one small box.
 
 We picked the beads by ear, after hearing them beside sand, ball bearings and mahjong tiles over the same recording of the physics. You can [hear them in the film](film.mp4).
 
-The code is in [`mixer.c`](../firmware/components/lebu_core/src/mixer.c), and [`tools/hear.c`](../tools/hear.c) runs it on a computer.
+The code is in [`mixer.c`](../firmware/components/lebu_core/src/mixer.c), and [`tools/hear.c`](../tools/hear.c) runs it on a computer. [`tools/score.c`](../tools/score.c) writes down which block made which sound, which is how the picture was made. For the picture we dimmed the silent blocks and wrote "low" and "high" on the LCD.
 
 ## 8. A recorded hand on a desktop
 

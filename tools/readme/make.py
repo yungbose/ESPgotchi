@@ -4,6 +4,7 @@ make.py name                          after editing project.json: the new name e
 make.py drawings                      the title and the diagrams (SVG), and the README's catalogue from catalogue.py
 make.py loops PACK.pak [NAME ...]     the moving pictures, from the app's own code: films/NAME.txt through tools/preview.sh
 make.py film PACK.pak                 the longer film with sound
+make.py inside PACK.pak               a frame taken apart (layers.py) and the sound of a pour (score.py)
 Loops need numpy, Pillow, ffmpeg and img2webp. PACK is the full pack from the releases page: the close-ups are only in there."""
 import json, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +14,7 @@ CONFIG = json.loads((HERE/'project.json').read_text()); NAME, REPO = CONFIG['nam
 # name: from, to (seconds), the seconds its end melts into its start, and the moment it opens on, which is also the still for people who
 # ask for less motion
 LOOPS = {'hero': (.4, 17.2, .4, 9.25), 'stroke': (.1, 6.2, .2, 1.5), 'lick': (.1, 9.2, .3, 2.95), 'treat': (.45, 2.3, .15, 1.5), 'sneeze': (.1, 2.7, .3, 1.35), 'belly': (.1, 6.6, .4, 4.2), 'sleep': (.2, 7.4, .2, 4), 'look-at-you': (.1, 6.2, .2, 1.8),
-         'hang': (.2, 7.6, .3, 3.2), 'corners': (.1, 8.4, .3, 2.0), 'shake-out': (.25, 4.4, .4, .3), 'pour': (3.0, 9.4, .4, 4.4), 'gather': (4.1, 8.9, .4, 5.7), 'ragdoll': (.4, 8.6, .3, 2.6), 'push': (.2, 3.6, .4, 1.55)}
+         'hang': (.2, 7.6, .3, 3.2), 'corners': (.1, 8.4, .3, 2.0), 'shake-out': (.25, 4.4, .4, .3), 'gather': (4.1, 8.9, .4, 5.7), 'ragdoll': (.4, 8.6, .3, 2.6), 'push': (.2, 3.6, .4, 1.55)}
 SIZE = {'hero': (540, 20, 45, .84)}      # width, frames a second, quality, how much of the width the device fills
 SMALL = 360, 20, 50, .86
 CUT = {'hero': (3.75, 5.5, 6.5, 7.75)}   # seconds left out, while her blocks lie still and while she waits for the last one
@@ -34,6 +35,11 @@ def film(pack):
     src = WORK/'film'; script = HERE/'films/film.txt'
     with open(script) as f: run(ROOT/'tools/preview.sh', pack, src, stdin=f, stdout=subprocess.DEVNULL)
     run(sys.executable, ROOT/'tools/film.py', src, ROOT/'docs/film.mp4', '--script', script, '--size', 560); print((ROOT/'docs/film.mp4').stat().st_size/1e6, 'MB')
+def inside(pack):
+    for name, take, *when in (('layers', 'take_apart.sh', 6, 13), ('score', 'score.sh')):
+        with open(HERE/f'films/{name}.txt') as f: run(ROOT/'tools'/take, pack, WORK/name, *when, stdin=f, stderr=subprocess.DEVNULL)
+        for out in (ART/f'{name}.webp', WORK/f'{name}.png'): run(sys.executable, HERE/f'{name}.py', WORK/name, out)
+        run('cwebp', '-quiet', '-q', 82, WORK/f'{name}.png', '-o', ART/f'{name}-still.webp'); print(f'{name:12} {(ART/f"{name}.webp").stat().st_size/1e6:5.2f} MB', flush=True)
 def drawings():
     import draw
     ART.mkdir(parents=True, exist_ok=True); draw.all(ART, NAME); import catalogue; catalogue.write(ROOT/'README.md')
@@ -48,6 +54,6 @@ def name():
 if __name__ == '__main__':
     what, *rest = sys.argv[1:] or ['']
     if what == 'loops' and rest: loops(Path(rest[0]).resolve(), rest[1:])
-    elif what == 'film' and rest: film(Path(rest[0]).resolve())
+    elif what in ('film', 'inside') and rest: globals()[what](Path(rest[0]).resolve())
     elif what in ('name', 'drawings'): globals()[what]()
     else: sys.exit(__doc__)
