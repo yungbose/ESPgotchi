@@ -13,6 +13,13 @@
 
 This one is my dog, Lēbu. Feed her, stroke her, tuck her in, and wipe the screen when she licks it. Then give it a shake to get her out of her 2D world.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/real-still.webp">
+    <img src="docs/pictures/real.webp" width="320" alt="A hand holds up the device with a pixel dog on its screen, then lowers it. The real Lēbu, a small black and white chihuahua, is sitting right behind it.">
+  </picture>
+</p>
+
 [Watch her with the sound on](docs/film.mp4) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
 
 ## Play with her
