@@ -12,7 +12,7 @@ You can put your own dog in the app without knowing how to model. You take about
 3. Open it in a coding agent (Claude Code, Codex or something like them), and paste [the prompt](your-dog-prompt.md)
 4. Tell it what is wrong, two or three times, until it looks like your dog
 
-If you would like it made for you, send your pictures to [@yungbose on X](https://x.com/yungbose).
+I'll make one free for the first 100 people who [reply to my post on X](https://x.com/yungbose/status/2137222067720163453) with pictures of their pet.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="pictures/first-film-still.webp">

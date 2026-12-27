@@ -52,7 +52,7 @@ She also gives you her paw, spins, and [does a few other things](docs/run-it.md#
 </picture>
 </p>
 
-The other three were invented to see whether Lēbu's tricks would work on other dogs. If you want your dog in there, send some pictures to [@yungbose on X](https://x.com/yungbose). To do it yourself, give [about ten photos](docs/your-dog.md) and [this prompt](docs/your-dog-prompt.md) to a coding agent such as Claude Code or Codex, and expect to spend an evening telling it that the ears are wrong.
+The other three were invented to see whether Lēbu's tricks would work on other dogs. **I'll make one free for the first 100 people who [reply to my post on X](https://x.com/yungbose/status/2137222067720163453) with pictures of their pet.** You'll need your own ESP-Mosaico to run it. To do it yourself, give [about ten photos](docs/your-dog.md) and [this prompt](docs/your-dog-prompt.md) to a coding agent such as Claude Code or Codex, and expect to spend an evening telling it that the ears are wrong.
 
 ## Get her running
 
