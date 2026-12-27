@@ -9,9 +9,9 @@
   </picture>
 </p>
 
-**Turn your ESP-Mosaico into a Tamagotchi of your own pet. A classic, with a few extras.**
+**Turn your ESP-Mosaico into a Tamagotchi of your own pet. Classics with a twist 🤌🏽**
 
-This one is my dog, Lēbu. Feed her, stroke her, tuck her in, and wipe the screen when she licks it. Then give it a shake.
+This one is my dog, Lēbu. Feed her, stroke her, tuck her in, and wipe the screen when she licks it. Then give it a shake to get her out of her 2D world.
 
 [Watch her with the sound on](docs/film.mp4) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
 
