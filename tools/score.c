@@ -1,5 +1,5 @@
-/* Which block makes which sound. Her loose blocks are shaken, tipped to each side, turned over and back, by the app's own physics (spill.c), and
- * every hit goes through the app's own mixer (mixer.c), as on the device. Built and run by tools/score.sh. Nothing in firmware/ is changed for it.
+/* Which block makes which sound. Her loose blocks move by the app's own physics (spill.c), through a shake and turns scripted here,
+ * and every hit goes through the app's own mixer (mixer.c), as on the device. Built and run by tools/score.sh. Nothing in firmware/ is changed for it.
  * usage: score SOUNDS_DIR OUT_DIR. It writes:
  *   colours.txt  red, green and blue of each block
  *   blocks.f32   for every tick, 60 a second: x, y, z and size of each block, in pixels from the middle of the screen, +y up

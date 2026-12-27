@@ -20,8 +20,8 @@ from layers import FPS, H, W, card, melted, webp
 from film import INK, LCD, SHADE, SMOOTH, rounded
 from pixels import cells
 
-END, FADE, STILL, QUALITY = 9.4, .4, 4.75, 40
-LIT, BEAD, WORDS = np.array((255, 240, 190)), (120, 134, 96), (66, 76, 52)
+END, FADE, STILL, QUALITY = 9.4, .4, 7.8, 40
+LIT, BEAD, WORDS = np.array((255, 240, 190)), (120, 134, 96), (120, 134, 96)
 SIDE, OVER, EDGE, MIDDLE = 442, 2, 8, (W / 2, 300)          # the screen's side, drawn this much larger, its rim, and its place
 RING = .3                               # seconds a block goes on glowing
 TOP, FOOT, NOW, SPEED = 606, 770, 630, 170      # the strip, where a sound lands on it, and how fast it goes, in pixels
