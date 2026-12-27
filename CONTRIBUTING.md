@@ -24,7 +24,7 @@ If an AI model wrote some of it, say which and what. This project was made that 
 By contributing, you agree that:
 
 - your code and words are licensed under [Apache-2.0](LICENSE), and artwork, sounds and pictures under [CC BY-NC-SA 4.0](LICENSE-ARTWORK), as in [LICENSING.md](LICENSING.md);
-- Raunaq Bose may also use your contribution in products of his own, including ones that are sold, and may license it on other terms for that;
+- Raunaq Bose may also use your contribution in other products, including ones that are sold, and may license it on other terms for that;
 - it is yours to give: you made it, or you have the right to pass it on.
 
 You keep the copyright in what you wrote.
