@@ -9,11 +9,9 @@
   </picture>
 </p>
 
-**A Tamagotchi of my dog Lēbu: a classic with a twist, because she can break out of the screen.**
+**Turn your ESP-Mosaico into a Tamagotchi of your own pet. A classic, with a few extras.**
 
-My fiancé got a Tamagotchi for Christmas, which made me want one of our own dog. Lēbu starts as pixels in a little retro screen. Shake her and she tumbles out of it, picks herself up and turns furry. Then you can stroke her, feed her, rub her belly and tuck her in.
-
-Every so often she trots up and licks the glass, and you have to wipe the spit off with your finger. Turn your sound on for that one. You can [put your own dog in there](#make-it-your-own-dog) too.
+This one is my dog, Lēbu. Feed her, stroke her, tuck her in, and wipe the screen when she licks it. Then give it a shake.
 
 [Watch her with the sound on](docs/film.mp4) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
 
