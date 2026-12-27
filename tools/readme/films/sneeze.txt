@@ -1,0 +1,6 @@
+# A tap on her nose.
+# say 0 Boop her nose.
+0 state 3
+0.5 touch 240 240
+0.62 up
+4 end

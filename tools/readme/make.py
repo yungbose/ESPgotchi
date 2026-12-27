@@ -12,11 +12,11 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; ART = ROOT/'docs
 CONFIG = json.loads((HERE/'project.json').read_text()); NAME, REPO = CONFIG['name'], CONFIG['repository']
 # name: from, to (seconds), the seconds its end melts into its start, and the moment it opens on, which is also the still for people who
 # ask for less motion
-LOOPS = {'hero': (.4, 17.2, .4, 9.25), 'stroke': (.1, 6.2, .2, 1.5), 'lick': (.1, 9.2, .3, 2.95), 'treat': (.2, 3.4, .2, 1.4), 'sleep': (.2, 7.4, .2, 4), 'look-at-you': (.1, 6.2, .2, 1.8),
+LOOPS = {'hero': (.4, 17.2, .4, 9.25), 'stroke': (.1, 6.2, .2, 1.5), 'lick': (.1, 9.2, .3, 2.95), 'treat': (.45, 2.3, .15, 1.5), 'sneeze': (.1, 2.7, .3, 1.35), 'belly': (.1, 6.6, .4, 4.2), 'sleep': (.2, 7.4, .2, 4), 'look-at-you': (.1, 6.2, .2, 1.8),
          'hang': (.2, 7.6, .3, 3.2), 'corners': (.1, 8.4, .3, 2.0), 'shake-out': (.25, 4.4, .4, .3), 'pour': (3.0, 9.4, .4, 4.4), 'gather': (4.1, 8.9, .4, 5.7), 'ragdoll': (.4, 8.6, .3, 2.6), 'push': (.2, 3.6, .4, 1.55)}
 SIZE = {'hero': (540, 20, 45, .84)}      # width, frames a second, quality, how much of the width the device fills
 SMALL = 360, 20, 50, .86
-CUT = {'hero': (4.35, 5.45)}             # seconds left out, while her blocks lie still
+CUT = {'hero': (3.75, 5.5, 6.5, 7.75)}   # seconds left out, while her blocks lie still and while she waits for the last one
 
 def run(*a, **k): subprocess.run([str(x) for x in a], check=True, **k)
 def loop(name, pack, script=None, out=None):

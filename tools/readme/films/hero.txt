@@ -1,14 +1,12 @@
 # A real hand shakes Lebu out of the LCD. She pulls herself together, comes to say hello and is wiped off the glass.
-# The loop begins where she sits down furry, and a second of her blocks lying still is left out: see CUT in make.py.
+# The loop begins where she sits down furry, and the waits while her blocks lie still are left out: see CUT in make.py.
 # say 0 Shake her out.
-# say 3.9 Hold still.
+# say 3.5 Hold still.
 # say 8.5 This is Lebu.
 # say 13.1 Wipe it off.
 0 state 0
 0 hand firmware/tests/recordings/hand.csv 7.5
 2.85 handoff
-2.9 roll 48 0.35
-3.5 roll 0 0.4
 9.3 visit
 13.2 touch 100 130
 13.22 drag 390 210 0.4

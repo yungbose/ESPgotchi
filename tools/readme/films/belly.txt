@@ -1,0 +1,18 @@
+# A finger on her chest, and over she goes. While you keep rubbing, a hind leg kicks.
+# say 0 Rub her belly.
+0 state 3
+0.4 touch 210 320
+0.42 drag 272 372 0.3
+0.72 drag 210 330 0.3
+1.02 drag 270 370 0.3
+1.32 drag 210 330 0.3
+1.62 drag 270 370 0.3
+1.95 up
+3.4 touch 200 372
+3.42 drag 290 392 0.35
+3.8 drag 200 372 0.35
+4.15 drag 290 392 0.35
+4.5 drag 200 372 0.35
+4.85 drag 290 392 0.35
+5.3 up
+11 end
