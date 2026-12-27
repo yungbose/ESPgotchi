@@ -20,7 +20,7 @@ This one is my dog, Lēbu. Feed her, stroke her, tuck her in, and wipe the scree
   </picture>
 </p>
 
-[Watch her with the sound on](docs/film.mp4) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
+[Watch the 3D film, with sound](https://yungbose.github.io/ESPgotchi/) · [Make your own dog](docs/your-dog.md) · [Get her running](#get-her-running)
 
 ## Play with her
 
@@ -56,7 +56,7 @@ The other three were invented to see whether Lēbu's tricks would work on other 
 
 ## Get her running
 
-Lēbu is a free app for the [ESP-Mosaico](https://github.com/esp-mosaico/esp-mosaico-vibe), a small touch screen made by Espressif that you buy separately. [Installing her](docs/run-it.md#on-an-esp-mosaico) takes some experience with a command line. If you don't have one, you can [watch the film](docs/film.mp4) or make a short one of your own.
+Lēbu is a free app for the [ESP-Mosaico](https://github.com/esp-mosaico/esp-mosaico-vibe), a small touch screen made by Espressif that you buy separately. [Installing her](docs/run-it.md#on-an-esp-mosaico) takes some experience with a command line. If you don't have one, you can [watch the film](https://yungbose.github.io/ESPgotchi/) or make a short one of your own.
 
 <details>
 <summary>Film her on a Mac or Linux computer</summary>
@@ -78,8 +78,8 @@ tools/preview.sh
 <br>Her body and tail were rendered beforehand in Blender, and the app draws the other four layers live, in C. <a href="docs/how-it-works.md#a-frame-layer-by-layer">See how they fit together</a>.
 </td></tr></table>
 <table align="left"><tr><td width="370">
-<a href="docs/pour.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/score-still.webp"><img src="docs/pictures/score.webp" width="370" alt="Loose blocks are shaken in a small screen, then pour from side to side and overhead as it turns. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square. The dark squares are notes: low ones when the blocks are on the left of the screen, high ones when they are on the right."></picture></a>
-<br>Each lit block plays one of 24 bead sounds, and some add a note, low on the left of the screen and high on the right. <a href="docs/pour.mp4">Watch with sound</a> · <a href="docs/how-it-works.md#7-many-small-sounds">See how</a>
+<a href="https://yungbose.github.io/ESPgotchi/pour.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/score-still.webp"><img src="docs/pictures/score.webp" width="370" alt="Loose blocks are shaken in a small screen, then pour from side to side and overhead as it turns. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square. The dark squares are notes: low ones when the blocks are on the left of the screen, high ones when they are on the right."></picture></a>
+<br>Each lit block plays one of 24 bead sounds, and some add a note, low on the left of the screen and high on the right. <a href="https://yungbose.github.io/ESPgotchi/pour.mp4">Watch with sound</a> · <a href="docs/how-it-works.md#7-many-small-sounds">See how</a>
 </td></tr></table>
 <br clear="left">
 

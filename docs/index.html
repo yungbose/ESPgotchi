@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESPgotchi: a tiny 3D pet</title>
+<meta name="description" content="A 3D film of ESPgotchi, a virtual pet on a tiny ESP32 device. Its real-time 3D engine was written by GPT-6.3 Astra.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="ESPgotchi: a tiny 3D pet">
+<meta property="og:description" content="Shake her and she bursts into 3D blocks, then turns furry. The real-time 3D engine was written by GPT-6.3 Astra.">
+<meta property="og:url" content="https://yungbose.github.io/ESPgotchi/">
+<meta property="og:image" content="https://yungbose.github.io/ESPgotchi/pictures/3d-film-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:video" content="https://yungbose.github.io/ESPgotchi/3d-film.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1080"><meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { min-height: 100vh; background: #a6b48c; color: #262e1a; font: 19px/1.55 system-ui, sans-serif; display: grid; place-items: center; padding: 28px 24px }
+  main { display: grid; grid-template-columns: minmax(0, 430px) auto; gap: 72px; align-items: center }
+  h1 img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 0 26px -42px }
+  p { margin-bottom: 18px; text-wrap: pretty }
+  .big { font-size: 26px; line-height: 1.35; font-weight: 600 }
+  a { color: inherit; text-underline-offset: 4px }
+  a:focus-visible, video:focus-visible { outline: 3px solid #262e1a; outline-offset: 4px }
+  .code { display: inline-block; background: #262e1a; color: #e9efd9; padding: 12px 22px; border-radius: 14px; text-decoration: none; font-weight: 600 }
+  .code:hover { background: #3a4628 }
+  video { display: block; height: min(calc(100vh - 56px), 1000px); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; background: #a6b48c; box-shadow: 14px 18px 0 #8f9c76 }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 460px); gap: 28px } video { width: 100%; height: auto } .film { order: -1 } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1><img src="pictures/title.svg" alt="ESPgotchi" width="720" height="128"></h1>
+    <p class="big">A tiny 3D pet, based on my dog Lēbu.</p>
+    <p>Shake her and she bursts into 3D blocks that pour as you tilt. Hold still and they turn back into a furry dog. Stroke her, throw her about, or let her lick the glass.</p>
+    <p>GPT-6.3 Astra wrote the real-time 3D engine: the physics, rag doll, moving fur, slime and sound. Claude Opus 5.6 modelled her in Blender from photos.</p>
+    <p>The film opens with pictures from the app, on a device drawn in 3D. Then you see it running on the real one, an ESP-Mosaico with no 3D graphics hardware.</p>
+    <p><a class="code" href="https://github.com/yungbose/ESPgotchi">Code on GitHub</a></p>
+    <p><a href="https://github.com/yungbose/ESPgotchi/blob/main/docs/your-dog.md">Make one of your own pet</a></p>
+  </div>
+  <div class="film"><video controls playsinline preload="metadata" poster="pictures/3d-film.jpg" src="3d-film.mp4" aria-label="ESPgotchi, a film: Lēbu in 3D, then on the real device"></video></div>
+</main>
+</body>
+</html>
