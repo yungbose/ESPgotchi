@@ -78,8 +78,8 @@ tools/preview.sh
 <br>Her body and tail were rendered beforehand in Blender, and the app draws the other four layers live, in C. <a href="docs/how-it-works.md#a-frame-layer-by-layer">See how they fit together</a>.
 </td></tr></table>
 <table align="left"><tr><td width="370">
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/score-still.webp"><img src="docs/pictures/score.webp" width="370" alt="Loose blocks pour from side to side in a tilting device. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks fall to the left of the screen, high ones when they fall to the right."></picture>
-<br>Each lit block plays one of 24 bead sounds, and some add a note, low on the left of the screen and high on the right. <a href="docs/how-it-works.md#7-many-small-sounds">See how they are chosen</a>.
+<a href="docs/pour.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/score-still.webp"><img src="docs/pictures/score.webp" width="370" alt="Loose blocks are shaken in a small screen, then pour from side to side and overhead as it turns. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks are on the left of the screen, high ones when they are on the right."></picture></a>
+<br>Each lit block plays one of 24 bead sounds, and some add a note, low on the left of the screen and high on the right. <a href="docs/pour.mp4">Watch with sound</a> · <a href="docs/how-it-works.md#7-many-small-sounds">See how</a>
 </td></tr></table>
 <br clear="left">
 

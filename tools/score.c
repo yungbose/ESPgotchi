@@ -1,77 +1,66 @@
-/* Which block makes which sound, from the app's own code: tools/score.sh builds this twice and runs it.
- * With HEARD defined it is tools/hear.c, and writes down what the mixer picks for every hit of a block, a line for each "grain" in sounds.txt:
- *   seconds | played or not | bead 0..7, its gain | note 0..9 or -1, its gain
- * Without it, it is tools/preview.c, reads those lines back, and writes a 480 x 480 picture for every frame, 8 bits deep: the blocks that are sounding, drawn
- * again by themselves, brightest at the moment they play and gone after FADE_S. Nothing in firmware/ is changed for either. */
-#include <stdio.h>
-#ifdef HEARD
+/* Which block makes which sound. Her loose blocks are shaken, tipped to each side, turned over and back, by the app's own physics (spill.c), and
+ * every hit goes through the app's own mixer (mixer.c), as on the device. Built and run by tools/score.sh. Nothing in firmware/ is changed for it.
+ * usage: score SOUNDS_DIR OUT_DIR. It writes:
+ *   colours.txt  red, green and blue of each block
+ *   blocks.f32   for every tick, 60 a second: x, y, z and size of each block, in pixels from the middle of the screen, +y up
+ *   turns.txt    for every tick: how far the device has turned, in degrees clockwise, and how far the hand has shaken it, -1 to 1
+ *   score.txt    for every hit the physics reports: seconds | block | played or not | bead 0..7, its gain | note 0..9 or -1, its gain
+ *   sound.wav    what the speaker is sent */
 #include "../firmware/components/lebu_core/src/mixer.c"
+#include <stdio.h>
+#include "cubes.h"
+
+enum { TICKS = 570, HITS = TICKS * GRAINS };
 static FILE *score;
+static int block[HITS], heard;
 static void listen(double t, float strength, float across, bool lcd)
 {
     const float before = m.credit;
     const int waited = m.note_wait;
     mixer_grain(strength, across, lcd);
-    const bool played = !lcd && m.credit != before, note = played && !waited && m.note_wait;
+    const bool played = m.credit != before, note = played && !waited && m.note_wait;
     const voice_t *v = &m.voices[m.count - 1 - note];       /* the bead starts first, then the note */
-    fprintf(score, "%.4f %d %d %.4f %d %.4f\n", t, played, played ? m.bead : -1, played ? v->gain : 0, note ? m.recent[0] : -1, note ? v[1].gain : 0);
+    fprintf(score, "%.4f %d %d %d %.4f %d %.4f\n", t, block[heard++], played, played ? m.bead : -1, played ? v->gain : 0, note ? m.recent[0] : -1, note ? v[1].gain : 0);
 }
 #define mixer_grain(strength, across, lcd) listen(t, strength, across, lcd)
 #define main hear_main
 #include "hear.c"
 #undef main
-int main(int argc, char **argv)     /* SOUNDS_DIR EVENTS OUT.wav SCORE */
+
+static float ease_(float a) { a = a < 0 ? 0 : a > 1 ? 1 : a; return a * a * (3 - 2 * a); }
+static FILE *create(const char *dir, const char *name)
 {
-    if (argc != 5 || !(score = fopen(argv[4], "w"))) return 2;
-    return hear_main(4, argv) || fclose(score);
+    char p[1024];
+    snprintf(p, sizeof p, "%s/%s", dir, name);
+    FILE *f = fopen(p, "wb");
+    if (!f) { perror(p); exit(1); }
+    return f;
 }
-#else
-#include "../firmware/components/lebu_core/src/lebu.c"
-#define FADE_S .3f
-enum { RINGING = 64 };
-static struct { int block, k; bool note; } ring[RINGING];
-static int rung;
-static void flash(lebu_t *l, int k, const char *dir)
+int main(int argc, char **argv)
 {
-    static FILE *score, *out;
-    static uint16_t px[480 * 480];
-    static uint8_t map[480 * 480];
-    static void *mem;
-    char p[512];
-    if (!out) {
-        snprintf(p, sizeof p, "%s/score.txt", dir); score = fopen(p, "r");
-        snprintf(p, sizeof p, "%s/flash.gray", dir); out = fopen(p, "wb");
-        if (!score || !out) { perror(p); exit(1); }
-        mem = aligned_alloc(64, (cubelist_size(64) + 63) & ~63ul);
-    }
-    /* The same script and the same seed give the same hits, in the same order. */
-    for (int i = 0; l->grains && i < l->grains->n; i++) {
-        float t, bead, loud; int played, b, note;
-        if (fscanf(score, "%f %d %d %f %d %f", &t, &played, &b, &bead, &note, &loud) != 6 || fabsf(t - k / 60.f) > .001f) { fprintf(stderr, "score: the two runs differ\n"); exit(1); }
-        if (!played || l->grains != &l->spill->grains) continue;
-        ring[rung % RINGING].block = l->grains->hit[i].block; ring[rung % RINGING].k = k; ring[rung++ % RINGING].note = note >= 0;
-    }
-    memset(map, 0, sizeof map);
-    for (int i = rung > RINGING ? rung - RINGING : 0; i < rung; i++) {
-        const float left = 1 - (k - ring[i % RINGING].k) / (60 * FADE_S);
-        if (left <= 0 || l->state != LEBU_SPILL || ring[i % RINGING].block >= l->spill->n) continue;
-        const cube_t *c = &l->spill->c[ring[i % RINGING].block];
-        const mat3 turn = mat3_euler(c->r);
-        cube_rot_t r;
-        cubelist_t *one = cubelist_init(mem, 64);
-        cubelist_begin(one);
-        cube_rot(&r, &turn, c->size * .5f);
-        cubelist_add(one, &r, c->p, 1, 0, (rgb_t){235, 235, 235}, 1.25f, 0);
-        memset(px, 0, sizeof px);
-        cubelist_draw(&(surf_t){px, 480, 480, 0, 480}, one);
-        const float bright = left * left * (ring[i % RINGING].note ? 1 : .45f);
-        for (int j = 0; j < 480 * 480; j++) {
-            const uint8_t v = (uint8_t)((px[j] >> 5 & 63) * 4 * bright);
-            if (v > map[j]) map[j] = v;
+    static spill_t s;
+    if (argc != 3) return 2;
+    FILE *colours = create(argv[2], "colours.txt"), *blocks = create(argv[2], "blocks.f32"), *turns = create(argv[2], "turns.txt"), *sounds = create(argv[2], "sounds.txt");
+    spill_start(&s, 77);
+    for (int i = 0; i < s.n; i++) { const rgb_t c = spill_colour(&s.c[i]); fprintf(colours, "%d %d %d\n", c.r, c.g, c.b); }
+    for (int k = 0, n = 0; k < TICKS; k++) {
+        const float t = k / 60.f, shaken = t < 1.5f ? sinf(t * 22.6f) : 0;
+        /* right, left, on over the top, and back */
+        const float turn = 1.25f * ease_((t - 2) / .45f) - 2.55f * ease_((t - 3.7f) / .6f) - 1.75f * ease_((t - 5.3f) / .7f) + 3.05f * ease_((t - 6.7f) / .7f);
+        if (k == 0 || k == 27 || k == 54 || k == 80) spill_shake(&s, .55f);
+        spill_step(&s, v3(sinf(turn) + 1.8f * shaken, -cosf(turn) + .9f * shaken, 0), 1 / 60.f);
+        s.hits = 0;
+        fprintf(turns, "%.3f %.4f\n", turn * 180 / 3.14159265f, shaken * fminf(1, (1.5f - t) * 4));
+        for (int i = 0; i < s.n; i++) fwrite((float[]){s.c[i].p.x, s.c[i].p.y, s.c[i].p.z, s.c[i].size}, 4, 4, blocks);
+        for (int i = 0; i < s.grains.n; i++) {              /* as lebu_grains() hands them over */
+            block[n++] = s.grains.hit[i].block;
+            fprintf(sounds, "%.4f grain %.3f %.3f 0\n", t, fminf(1, s.grains.hit[i].speed / 900), fmaxf(-1, fminf(1, s.grains.hit[i].x / 240)));
         }
     }
-    fwrite(map, 1, sizeof map, out);
+    fclose(colours); fclose(blocks); fclose(turns); fclose(sounds);
+    score = create(argv[2], "score.txt");
+    char events[1024], wav[1024];
+    snprintf(events, sizeof events, "%s/sounds.txt", argv[2]);
+    snprintf(wav, sizeof wav, "%s/sound.wav", argv[2]);
+    return hear_main(4, (char *[]){"hear", argv[1], events, wav}) || fclose(score);
 }
-#define AFTER_DRAW(l, k, dir) flash(l, k, dir)
-#include "preview.c"
-#endif

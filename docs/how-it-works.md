@@ -100,15 +100,15 @@ The code is in [`motion.c`](../firmware/components/lebu_core/src/motion.c), and 
 
 ## 7. Many small sounds
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="pictures/score-still.webp"><img src="pictures/score.webp" width="400" alt="Loose blocks pour from side to side in a tilting device. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks fall to the left of the screen, high ones when they fall to the right."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="pictures/score-still.webp"><img src="pictures/score.webp" width="400" alt="Loose blocks are shaken in a small screen, then pour from side to side and overhead as it turns. Blocks light up as they make a sound, and each sound lands on a scrolling strip as a square: low ones when the blocks are on the left of the screen, high ones when they are on the right."></picture>
 
 The blocks touch each other thousands of times a second. In the first version they made at most 25 clicks a second, from four samples in a fixed order, and it sounded cheap.
 
 The physics now reports its four hardest hits at each step, and the mixer can turn each into the sound of a bead. There are eight sizes of bead in three versions each, played at slightly different pitches. The hardest hit sometimes gets a soft note, which is lower on the left of the screen and higher on the right. In the picture, a dark square is a note and a pale one is a bead. There is room for 28 sounds at once, and they go through a short echo that makes them seem to come from one small box.
 
-We picked the beads by ear, after hearing them beside sand, ball bearings and mahjong tiles over the same recording of the physics. You can [hear them in the film](film.mp4).
+We picked the beads by ear, after hearing them beside sand, ball bearings and mahjong tiles over the same recording of the physics. You can [watch the pour above with sound](pour.mp4), or hear it in the [longer film](film.mp4).
 
-The code is in [`mixer.c`](../firmware/components/lebu_core/src/mixer.c), and [`tools/hear.c`](../tools/hear.c) runs it on a computer. [`tools/score.c`](../tools/score.c) writes down which block made which sound, which is how the picture was made. For the picture we dimmed the silent blocks and wrote "low" and "high" on the LCD.
+The code is in [`mixer.c`](../firmware/components/lebu_core/src/mixer.c), and [`tools/hear.c`](../tools/hear.c) runs it on a computer. [`tools/score.c`](../tools/score.c) runs the same physics and mixer without the rest of the app, and writes down which block made which sound. The picture is made from that. We drew the blocks as plain squares without her LCD behind them, darkened the silent ones, and wrote "low" and "high" on the screen.
 
 ## 8. A recorded hand on a desktop
 

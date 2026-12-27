@@ -9,7 +9,7 @@ ESPgotchi is a virtual pet for the ESP-Mosaico (ESP32-S31, 480 x 480 touch scree
 | see one thing | `tools/preview.sh PACK OUT_DIR < SCRIPT` | the same. Commands: top of `tools/preview.c`. Examples: `tools/films/`, `tools/readme/films/` |
 | look at a moment | a `TIME shot NAME` line in the script | Python with numpy and Pillow. Writes `OUT_DIR/NAME.png` |
 | see one layer of a frame | `tools/take_apart.sh PACK OUT_DIR FROM TO < SCRIPT` | a C compiler. About 440 MB of raw pictures a second |
-| see which block makes which sound | `tools/score.sh PACK OUT_DIR < SCRIPT` | a C compiler, ffmpeg |
+| see which block makes which sound | `tools/score.sh OUT_DIR` | a C compiler |
 | test | `tools/test.sh [PATTERN]` | CMake, Python with numpy and Pillow. 28 tests, with sanitisers |
 | change artwork in a pack | `python3 tools/repack.py BASE.pak OUT.pak ...` | Pillow |
 | draft a dog | `python3 design/sheet.py NAME OUT.png` | Blender |

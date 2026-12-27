@@ -4,7 +4,7 @@ make.py name                          after editing project.json: the new name e
 make.py drawings                      the title and the diagrams (SVG), and the README's catalogue from catalogue.py
 make.py loops PACK.pak [NAME ...]     the moving pictures, from the app's own code: films/NAME.txt through tools/preview.sh
 make.py film PACK.pak                 the longer film with sound
-make.py inside PACK.pak               a frame taken apart (layers.py) and the sound of a pour (score.py)
+make.py inside PACK.pak               a frame taken apart (layers.py) and the sound of a pour (score.py), as a loop and as a film
 Loops need numpy, Pillow, ffmpeg and img2webp. PACK is the full pack from the releases page: the close-ups are only in there."""
 import json, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -36,8 +36,9 @@ def film(pack):
     with open(script) as f: run(ROOT/'tools/preview.sh', pack, src, stdin=f, stdout=subprocess.DEVNULL)
     run(sys.executable, ROOT/'tools/film.py', src, ROOT/'docs/film.mp4', '--script', script, '--size', 560); print((ROOT/'docs/film.mp4').stat().st_size/1e6, 'MB')
 def inside(pack):
-    for name, take, *when in (('layers', 'take_apart.sh', 6, 13), ('score', 'score.sh')):
-        with open(HERE/f'films/{name}.txt') as f: run(ROOT/'tools'/take, pack, WORK/name, *when, stdin=f, stderr=subprocess.DEVNULL)
+    with open(HERE/'films/layers.txt') as f: run(ROOT/'tools/take_apart.sh', pack, WORK/'layers', 6, 13, stdin=f, stderr=subprocess.DEVNULL)
+    run(ROOT/'tools/score.sh', WORK/'score'); run(sys.executable, HERE/'score.py', WORK/'score', ROOT/'docs/pour.mp4')
+    for name in 'layers', 'score':
         for out in (ART/f'{name}.webp', WORK/f'{name}.png'): run(sys.executable, HERE/f'{name}.py', WORK/name, out)
         run('cwebp', '-quiet', '-q', 82, WORK/f'{name}.png', '-o', ART/f'{name}-still.webp'); print(f'{name:12} {(ART/f"{name}.webp").stat().st_size/1e6:5.2f} MB', flush=True)
 def drawings():
