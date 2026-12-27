@@ -1,0 +1,4 @@
+# The natural shake from the real recording. She rattles about in the LCD, and then she is out of it.
+0 state 0
+0 hand firmware/tests/recordings/hand.csv 7.5
+4.6 end

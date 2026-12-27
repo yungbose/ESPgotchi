@@ -1,0 +1,5 @@
+# Held down, she goes back into the LCD block by block.
+0 state 3
+0.7 touch 240 280
+2.2 up
+4 end

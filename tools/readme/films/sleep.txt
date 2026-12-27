@@ -1,0 +1,8 @@
+# One swipe down beside her, and a tap to wake her.
+0 state 3
+0.6 touch 440 130
+0.62 drag 440 380 0.25
+0.9 up
+5.0 touch 240 380
+5.1 up
+7.6 end

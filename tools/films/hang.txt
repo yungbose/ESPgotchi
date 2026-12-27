@@ -1,0 +1,14 @@
+0 state 3
+1.0 roll 75 0.5
+2.4 shot peek
+4.2 roll 180 0.6
+4.5 shot reaching
+4.65 shot caught-frame
+5.4 shot swing
+7.6 shot dangle
+8.2 roll 0 0.7
+8.6 shot releasing
+8.73 shot returning
+8.81 shot peeking-again
+10.2 shot climb
+13.5 end

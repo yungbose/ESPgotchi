@@ -1,0 +1,4 @@
+#!/bin/sh
+# The engine's simulator builds with -Werror, and Apple clang 21 rejects one line of the pinned source.
+# Put this folder first on PATH for `mosaico.py game sim`; the pinned files stay untouched.
+exec /usr/bin/clang "$@" -Wno-misleading-indentation

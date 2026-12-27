@@ -1,0 +1,9 @@
+0 state 3
+0.6 visit
+5.4 touch 90 300
+5.42 drag 390 240 0.5
+5.95 up
+6.5 touch 390 240
+6.52 drag 90 300 0.5
+7.05 up
+9.5 end

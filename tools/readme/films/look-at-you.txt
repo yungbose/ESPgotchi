@@ -1,0 +1,6 @@
+# The device turns away from you, and her eyes stay on you.
+0 state 3
+0.5 turn 24 0.7
+2.1 turn -24 1.1
+4.1 turn 0 0.7
+6.2 end

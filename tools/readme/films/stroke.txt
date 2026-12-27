@@ -1,0 +1,11 @@
+# Her fur parts under the finger, and she leans into it.
+0 state 3
+0.6 touch 165 180
+0.65 drag 310 215 0.6
+1.25 drag 165 270 0.7
+1.95 drag 315 320 0.7
+2.65 drag 180 350 0.6
+3.25 drag 240 200 0.7
+3.95 drag 300 330 0.6
+4.6 up
+6.4 end

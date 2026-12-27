@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Makes every picture in the README and the guides, and puts the project's name in them.
+make.py name                          after editing project.json: the new name everywhere, in words, links and drawings
+make.py drawings                      the title and the diagrams (SVG), and the README's catalogue from catalogue.py
+make.py loops PACK.pak [NAME ...]     the moving pictures, from the app's own code: films/NAME.txt through tools/preview.sh
+make.py film PACK.pak                 the longer film with sound
+Loops need numpy, Pillow, ffmpeg and img2webp. PACK is the full pack from the releases page: the close-ups are only in there."""
+import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; ART = ROOT/'docs/pictures'; WORK = ROOT/'build/readme'
+CONFIG = json.loads((HERE/'project.json').read_text()); NAME, REPO = CONFIG['name'], CONFIG['repository']
+# name: from, to (seconds), the seconds its end melts into its start, and the moment for the still, for people who ask for less motion
+LOOPS = {'hero': (.4, 16.8, 0, 12.4), 'shake-out': (.25, 4.4, .4, 2.75), 'pour': (3.0, 9.4, .4, 4.4), 'gather': (4.0, 7.1, .4, 5.7), 'fur': (6.5, 8.9, .5, 7.5), 'push': (.2, 3.6, .4, 1.55),
+         'ragdoll': (.4, 8.6, .3, 2.6), 'corners': (.1, 8.4, .3, 2.0), 'hang': (.2, 7.6, .3, 3.2), 'look-at-you': (.1, 6.2, .2, 1.8),
+         'stroke': (.1, 6.2, .2, 1.5), 'lick': (.1, 9.2, .3, 2.95), 'treat': (.2, 3.4, .2, 1.4), 'sleep': (.2, 7.4, .2, 4), 'feed': (.2, 4.6, .2, 1.4)}
+SIZE = {'hero': (680, 20, 46)}      # width, frames a second, quality
+REST = 440, 25, 54
+
+def run(*a, **k): subprocess.run([str(x) for x in a], check=True, **k)
+def loop(name, pack, script=None, out=None):
+    (start, end, fade, still), (size, fps, q) = LOOPS[name], SIZE.get(name, REST); src = WORK/name; script = script or HERE/f'films/{name}.txt'; out = out or ART/name
+    with open(script) as f: run(ROOT/'tools/preview.sh', pack, src, stdin=f, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    film = [sys.executable, ROOT/'tools/film.py', src]; at = ['--script', script, '--size', size]
+    run(*film, f'{out}.webp', *at, '--fps', fps, '--quality', q, '--from', start, '--to', end, '--fade', fade, *([] if name in ('hero', 'shake-out') else ['--first', still]))
+    run(*film, WORK/f'{name}.png', *at, '--from', still); run('cwebp', '-quiet', '-q', 82, WORK/f'{name}.png', '-o', f'{out}-still.webp')
+    print(f'{name:12} {Path(f"{out}.webp").stat().st_size/1e6:5.2f} MB', flush=True)
+def loops(pack, names):
+    ART.mkdir(parents=True, exist_ok=True); WORK.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(3) as pool: list(pool.map(lambda n: loop(n, pack), names or LOOPS))
+    print(f'{sum(f.stat().st_size for f in ART.glob("*.webp") if "-still" not in f.name)/1e6:.1f} MB of moving pictures')
+def film(pack):
+    src = WORK/'film'; script = HERE/'films/film.txt'
+    with open(script) as f: run(ROOT/'tools/preview.sh', pack, src, stdin=f, stdout=subprocess.DEVNULL)
+    run(sys.executable, ROOT/'tools/film.py', src, ROOT/'docs/film.mp4', '--script', script, '--size', 560); print((ROOT/'docs/film.mp4').stat().st_size/1e6, 'MB')
+def drawings():
+    import draw
+    ART.mkdir(parents=True, exist_ok=True); draw.all(ART, NAME); import catalogue; catalogue.write(ROOT/'README.md')
+def name():
+    """The name and the repository the pages carry now are in the README's first line, so nothing has to be remembered."""
+    first = (ROOT/'README.md').read_text().split('\n', 1)[0]; was = re.fullmatch(r'<!-- (.+?) \| (\S+) .*-->', first); assert was, 'the first line of README.md should be <!-- NAME | OWNER/REPOSITORY ... -->'
+    old, repo = was.groups(); pages = [p for p in subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', '*.md', '*.yml', 'NOTICE'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\n') if p and not p.startswith('firmware/shared')]
+    for p in pages:
+        p = ROOT/p; text = p.read_text(); new = text.replace(repo, '\0').replace(old, NAME).replace('\0', REPO)
+        if new != text: p.write_text(new); print(p.relative_to(ROOT))
+    drawings()
+if __name__ == '__main__':
+    what, *rest = sys.argv[1:] or ['']
+    if what == 'loops' and rest: loops(Path(rest[0]).resolve(), rest[1:])
+    elif what == 'film' and rest: film(Path(rest[0]).resolve())
+    elif what in ('name', 'drawings'): globals()[what]()
+    else: sys.exit(__doc__)

@@ -1,0 +1,24 @@
+# The desktop tests, and a film of the app. The firmware itself is built and measured by hand, with a device.
+name: tests
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: ${{ github.event_name == 'push' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build ffmpeg
+      - run: pip install -r requirements.txt
+      - run: tools/test.sh
+      - run: tools/preview.sh
+      - run: test "$(stat -c %s build/preview/heard.mp4)" -gt 1000000

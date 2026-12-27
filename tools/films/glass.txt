@@ -1,0 +1,14 @@
+0 state 3
+0.6 visit
+4.6 shot near-lick
+5.6 shot near-wet
+6.6 touch 90 300
+6.62 drag 390 240 0.45
+7.15 up
+7.3 shot wiped-once
+7.6 touch 390 240
+7.62 drag 90 300 0.45
+8.15 up
+8.4 shot wiped-twice
+16 shot dry
+16.5 end

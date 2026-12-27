@@ -1,0 +1,10 @@
+# She trots up and licks the inside of the glass. Wipe it, and she does it once more.
+0 state 3
+0.2 visit
+4.7 touch 100 130
+4.72 drag 390 210 0.45
+5.2 up
+5.4 touch 390 330
+5.42 drag 90 350 0.45
+5.9 up
+9.2 end

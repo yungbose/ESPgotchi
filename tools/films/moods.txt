@@ -1,0 +1,17 @@
+0 state 3
+0.8 voice
+1.2 shot alert
+3.5 touch 60 250
+3.55 drag 420 120 1.2
+4.9 drag 60 120 1.0
+5.2 shot watching
+6.0 up
+7.5 move 4
+8.3 shot sneeze-mist
+10.5 tilt 1 0
+11.2 shot tipped
+12 tilt 0 0
+25.5 shot alone
+27 move 12
+31.0 shot asleep
+33 end

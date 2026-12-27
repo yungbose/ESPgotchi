@@ -1,0 +1,8 @@
+# Four pictures: the pixels, the loose blocks, the block dog, and the change to fur. For new colours, or a new dog.
+0 state 0
+0.6 shot 1-pixels
+0.8 shake 0.9 1.6
+3.3 shot 2-loose
+6.6 shot 3-blocks
+7.9 shot 4-to-fur
+8.4 end

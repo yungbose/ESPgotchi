@@ -1,0 +1,5 @@
+# The bone at the top of the LCD.
+0 state 0
+0.8 touch 322 112
+0.92 up
+4.6 end

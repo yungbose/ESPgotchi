@@ -1,0 +1,5 @@
+# The hard shake from the real recording. She is thrown the way the hand throws her; when it stops she flops, and gets up.
+0 state 3
+0 hand firmware/tests/recordings/hand.csv 22.0
+5.0 handoff
+10 end

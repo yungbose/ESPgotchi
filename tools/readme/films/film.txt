@@ -1,0 +1,47 @@
+# Everything, with sound. A real hand shakes her at the start and throws her about near the end.
+# say 0 Shake her out.
+# say 3.4 Tilt her.
+# say 6.9 Hold still.
+# say 11.7 Stroke her.
+# say 15.6 Two taps: a treat.
+# say 18.2 She comes to say hello.
+# say 27.6 Turn her over.
+# say 34.6 Shake her hard.
+# say 43.6 Swipe down: bed.
+# say 49.6 Push her back in.
+0 state 0
+0 hand firmware/tests/recordings/hand.csv 7.6
+3.4 handoff
+3.5 roll 62 0.5
+4.6 roll -62 0.9
+6.0 roll 0 0.5
+12.0 touch 170 190
+12.05 drag 300 230 0.45
+12.5 drag 175 290 0.5
+13.0 drag 300 330 0.5
+13.5 drag 200 230 0.5
+14.0 drag 290 300 0.5
+14.5 up
+15.8 touch 440 330
+15.88 up
+16.0 touch 440 330
+16.08 up
+18.4 visit
+22.9 touch 100 130
+22.92 drag 390 210 0.45
+23.4 up
+23.6 touch 390 330
+23.62 drag 90 350 0.45
+24.1 up
+27.8 roll 178 1.1
+31.8 roll 0 1.0
+35.0 hand firmware/tests/recordings/hand.csv 22.3
+39.7 handoff
+43.8 touch 440 130
+43.82 drag 440 380 0.25
+44.1 up
+48.2 touch 240 380
+48.3 up
+50.4 touch 240 290
+51.9 up
+54 end

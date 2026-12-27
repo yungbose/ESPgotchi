@@ -1,0 +1,8 @@
+# The first film with real fur. The device is held straight, because only the front has been rendered.
+# say 0 Shake.
+# say 3.2 Hold still.
+# say 9.2 Hello.
+0 state 0
+0.8 shake 0.9 1.6
+9.4 move 1
+11.4 end
