@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Would you make my dog?
+    url: https://x.com/yungbose
+    about: Ask @yungbose on X, and send the pictures there. Please do not post them in an issue.
+  - name: Something about the device or Espressif's toolkit itself
+    url: https://github.com/esp-mosaico/esp-mosaico-vibe/issues
+    about: They made it, and can fix it.

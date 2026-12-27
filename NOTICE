@@ -1,0 +1,17 @@
+ESPgotchi
+Copyright 2026 Raunaq Bose
+
+The code is licensed under the Apache License, Version 2.0: see LICENSE.
+Lebu and the artwork are licensed under CC BY-NC-SA 4.0: see LICENSE-ARTWORK.
+LICENSING.md says which file is which.
+
+This repository includes:
+
+  firmware/shared     Board support and launcher from the examples of Raylib Lite Engine 0.1.1,
+                      https://github.com/espressif2022/raylib-lite-engine, Apache License 2.0.
+                      Some files are changed: firmware/shared/CHANGES.md lists them.
+  tools/third_party/stb_image.h
+                      stb_image 2.34 by Sean Barrett and others, https://github.com/nothings/stb,
+                      used here under the MIT License. Its text is at the end of the file.
+
+THIRD-PARTY.md lists what a firmware build downloads and links.

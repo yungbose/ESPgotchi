@@ -1,0 +1,35 @@
+name: Something is wrong
+description: The app, a script or a guide does not do what it says
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A film or a photo of the screen helps. Please leave people and your home out of it.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we see it too?
+      description: The commands you ran, or a script for tools/preview.sh.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options: [On an ESP-Mosaico, In the desktop preview, In the tests, In Blender or the artwork scripts, In a guide]
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Your computer, and the board version if you have one
+      placeholder: "macOS 26 on an M1, Mosaico V1.2"
+  - type: textarea
+    id: log
+    attributes:
+      label: The log
+      description: Take out device identifiers and folder names with your name in them.
+      render: text

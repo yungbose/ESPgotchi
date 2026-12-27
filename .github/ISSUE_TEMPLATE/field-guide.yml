@@ -1,0 +1,20 @@
+name: Something for the field guide
+description: You know, or measured, something about the ESP-Mosaico
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see, and what cured it?
+    validations:
+      required: true
+  - type: dropdown
+    id: sure
+    attributes:
+      label: How sure are you?
+      options: [Measured or seen on a device, Read in source or documents, My best explanation]
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board version, and toolkit version
