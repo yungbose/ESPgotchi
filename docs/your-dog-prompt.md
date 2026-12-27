@@ -1,8 +1,8 @@
 # The prompt
 
-First: the [photographs](your-dog.md#the-photographs) in `my-dog/photos`, and [`tools/preview.sh`](run-it.md#without-the-device) and [Blender](https://www.blender.org) working. Then open the repository in a coding agent, change the first line, and paste everything in the box.
+You need your [photographs](your-dog.md#the-photographs) in `my-dog/photos`, and both [`tools/preview.sh`](run-it.md#without-the-device) and [Blender](https://www.blender.org) working. Open the repository in a coding agent, change the name in the first line, and paste everything in the box.
 
-It will stop after each stage and show you a picture. Say what is wrong in your own words, as you would to a friend: "her nose is too long", "he looks cross", "the patch goes over his eye, not under it". You do not need to know why.
+The agent stops after each stage and shows you a picture. Tell it what is wrong in your own words, as you would tell a friend: "her nose is too long", "he looks cross", "the patch goes under his eye".
 
 ```text
 My dog is called NAME. The photos are in my-dog/photos.
@@ -43,9 +43,9 @@ C. Two or three rounds. After each of my answers, change the card, draw the shee
    - Ears are the second thing people see, and the easiest to get too high, too long or too fluffy. Compare the outline alone.
    - Noses come out too oval, too shiny and too far forward. Check them from the side: a shorter muzzle leaves the nose floating.
    - Light patches spread. Check where the bib stops at the shoulders, and each leg against its own photo.
-   - Speckles want to be fine. Bold ones make a Dalmatian.
-   - Two versions that differ slightly are no use to me. If you are not sure, show me two that differ clearly, and say which you would pick.
-   Stop when I say it is my dog. Three rounds is normal. More than five means the facts are wrong: go back to A.
+   - Keep speckles fine. Bold ones make the dog look like a Dalmatian.
+   - If you are not sure, show me two versions that differ clearly, and say which you would pick.
+   Stop when I say it is my dog. Expect about three rounds. If we get past five, the facts are probably wrong, so go back to A.
 
 D. Pixels and blocks.
    - Draw design/dogs/name.txt: 31 rows of exactly 36 characters, "." and "#". Look at Lebu's, lebu.txt, and at the front photo. It has to read as my dog at the size of a thumbnail: the shape of the ears, then the eyes, then one marking. Eyes are dark dots with light round them. Leave the light fur empty. At most 640 hashes; 350 to 550 look right.
@@ -91,6 +91,6 @@ G. The device, if I have one. Ask me. docs/run-it.md has the steps: LEBU_PAK=my-
 Start with A.
 ```
 
-## If you would rather do it by hand
+## Doing it by hand
 
-The same stages work without an agent. The card is plain Python with a comment on every line, and `design/sheet.py` is the whole loop: change a number, draw the sheet, look.
+You can follow the same stages without an agent. The card is plain Python with comments. Change a number in it, draw the sheet with `design/sheet.py`, look at it beside your photos, and repeat.

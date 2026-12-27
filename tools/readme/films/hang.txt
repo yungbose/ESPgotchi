@@ -1,4 +1,5 @@
 # Upside down she holds on to the frame of the LCD by her claws.
+# say 0 Upside down.
 0 state 3
 0.7 roll 178 1.1
 4.6 roll 0 1.0

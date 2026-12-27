@@ -1,4 +1,5 @@
 # Her fur parts under the finger, and she leans into it.
+# say 0 Stroke her.
 0 state 3
 0.6 touch 165 180
 0.65 drag 310 215 0.6

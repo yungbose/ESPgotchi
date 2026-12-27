@@ -4,10 +4,10 @@
 
 The first public version.
 
-- She lives in an LCD, is shaken out as 524 blocks, gathers into a block dog and turns into fur.
-- She can be stroked, fed, tipped over the edge, hung upside down, put to bed and pushed back in. She licks the glass, and keeps her eyes on you.
-- It all runs on a desktop too: `tools/preview.sh` films the real code, with its sound.
-- A dog's looks are on one card, and the same movements work for any dog: `design/dogs`.
+- You can shake her out of her LCD, stroke her, feed her, tip her over the edge, hang her upside down, put her to bed and push her back in.
+- She licks the glass, and keeps her eyes on you when you turn the screen.
+- `tools/preview.sh` runs the same code on a computer and films it, with sound.
+- One file describes how a dog looks, so you can make your own: `design/dogs`.
 - Measured on the device for 30 minutes: 73,729 frames, none over 60 ms, no crash.
 
 Known limits: any clear voice wakes her, and not only her name. She knows when the device turns, not when you walk round it. In quick turns some pictures of her come late, and the nearest one that is ready is shown.

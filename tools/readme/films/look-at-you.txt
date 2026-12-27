@@ -1,4 +1,5 @@
 # The device turns away from you, and her eyes stay on you.
+# say 0 She sees you.
 0 state 3
 0.5 turn 24 0.7
 2.1 turn -24 1.1

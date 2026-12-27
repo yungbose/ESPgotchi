@@ -1,3 +1,4 @@
-# Held still, the blocks whirl up and she is whole, but for one. It hops home on its own.
+# Held still, her blocks whirl up into a dog, short of one block. It hops home by itself, and her fur comes.
+# say 0 Hold still.
 0 state 1
-9 end
+11 end

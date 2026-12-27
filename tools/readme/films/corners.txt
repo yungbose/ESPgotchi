@@ -1,4 +1,5 @@
 # Tipped on its corner she slides, holds on to the edge, and goes across to the other side.
+# say 0 Tip her over.
 0 state 3
 0.5 roll 62 0.6
 2.8 roll -62 1.0

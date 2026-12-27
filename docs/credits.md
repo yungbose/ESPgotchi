@@ -1,4 +1,4 @@
-# Sound
+# Sound credits
 
 Her bark, sneeze and crunch are cut from recordings in the public domain (CC0) by `tools/recordings.py`, the finger on glass and the slurp by `tools/beads.py`:
 

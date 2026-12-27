@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Turn a preview into a film of the device in a hand: the picture turns and shakes as the device did, so down stays down.
 
-film.py PREVIEW_DIR OUT.mp4|OUT.webp|OUT.png [--script FILE] [--size 720] [--fps 60] [--from S] [--to S] [--fade S] [--first S] [--quality Q]
+film.py PREVIEW_DIR OUT.mp4|OUT.webp|OUT.png [--script FILE] [--size 720] [--fps 60] [--from S] [--to S] [--fade S] [--first S] [--cut A B] [--case C] [--quality Q]
 
 PREVIEW_DIR is what tools/preview.sh made. The screen is the app's own picture, untouched. Drawn around it: the device's body,
 a translucent fingertip exactly where the app was touched, and a caption from "# say SECONDS WORDS" lines in the script.
 A shake moves the drawn device less than it moved the hand, to keep it in the picture. --fade melts the end into the start, for
-a loop, and --first begins the loop at that moment, so that it says something before it has loaded. A .png is the one frame at --from. Needs numpy, Pillow and ffmpeg, and img2webp (Google's webp tools) for .webp."""
+a loop, and --first begins the loop at that moment, so that it says something before it has loaded. --cut leaves out the seconds from
+A to B. --case is how much of the width the device fills. A .png is the one frame at --from. Needs numpy, Pillow and ffmpeg, and img2webp (Google's webp tools) for .webp."""
 import argparse
 import math
 import re
@@ -203,15 +204,23 @@ def main():
     p.add_argument('--to', type=float)
     p.add_argument('--fade', type=float, default=0)
     p.add_argument('--first', type=float)
+    p.add_argument('--cut', type=float, nargs=2)
+    p.add_argument('--case', type=float)
     p.add_argument('--quality', type=int, default=60)
     a = p.parse_args()
+    global CASE
+    CASE = a.case or CASE
     film = Film(a.src, a.size, a.script)
     frames = film.frames(a.fps, a.start, a.to)
+    if a.cut:
+        first, last = (round((t - a.start) * a.fps) for t in a.cut)
+        frames = [f for i, f in enumerate(frames) if not first <= i < last]
     if a.fade:
         frames = melted(frames, round(a.fade * a.fps))
     if a.first:
         frames = list(frames)
-        n = round((a.first - a.start) * a.fps) % len(frames)
+        gone = a.cut[1] - a.cut[0] if a.cut and a.first > a.cut[1] else 0
+        n = round((a.first - gone - a.start) * a.fps) % len(frames)
         frames = frames[n:] + frames[:n]
     if a.out.endswith('.png'):
         f = next(iter(frames))

@@ -1,6 +1,6 @@
 # For coding agents
 
-ESPgotchi is a virtual pet for the ESP-Mosaico (ESP32-S31, 480 x 480 touch screen, motion sensor). You can do nearly everything without the device: the app's core is plain C and films itself on a desktop.
+ESPgotchi is a virtual pet for the ESP-Mosaico (ESP32-S31, 480 x 480 touch screen, motion sensor). You can do nearly everything without the device, because the app's core is plain C and `tools/preview.sh` films it on a desktop.
 
 ## Commands
 | To | Run | Needs |
@@ -15,7 +15,7 @@ ESPgotchi is a virtual pet for the ESP-Mosaico (ESP32-S31, 480 x 480 touch scree
 
 `art/starter.pak` is in the repository. It has no close-ups (`visit`), no hanging (`roll` past about 40 degrees) and no `paw`, `spin`, `lie`, `flop`, `rub` or `shake` moves. The full pack is a release download.
 
-After any change to what is drawn, take shots and look at them. A passing test does not mean that it looks right.
+After any change to what is drawn, take shots and look at them, because the tests do not judge how it looks.
 
 ## Where things are
 - `firmware/components/lebu_core`: the dog. `lebu.c` is the states, `scene.c` the glass, the edge and her moods, `spill.c` the loose blocks, `ragdoll.c` the block dog, `wet.c` the slime, `hair.c` the fur under a finger, `mixer.c` the sound, `motion.c` shakes and tilts.
@@ -31,7 +31,7 @@ After any change to what is drawn, take shots and look at them. A passing test d
 - How it feels in the hand is set in `motion_tuning.h` and nowhere else.
 - Anything wet comes from `wet.c`, never from the artwork.
 - If a test looks wrong, say so. Do not bend the code or the test to make it pass. Tests that hold Lebu's own pixels or feel are listed in `docs/make-it-yours.md`.
-- Desktop speed says nothing about the device. Do not claim a frame rate that was not measured there.
+- Do not claim a frame rate that was not measured on the device.
 - UK English in comments, docs and on the screen.
 
 ## Easy to get wrong

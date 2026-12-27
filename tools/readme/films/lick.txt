@@ -1,4 +1,5 @@
 # She trots up and licks the inside of the glass. Wipe it, and she does it once more.
+# say 0 Get licked.
 0 state 3
 0.2 visit
 4.7 touch 100 130

@@ -1,16 +1,16 @@
 # Run it
 
 - [Without the device](#without-the-device): a film of the real code, about ten seconds after you have cloned it
-- [On an ESP-Mosaico](#on-an-esp-mosaico): from a bare computer to a dog on your desk
+- [On an ESP-Mosaico](#on-an-esp-mosaico): five steps
 - [What to try](#what-to-try): every gesture
-- [Other boards](#other-boards): not yet, and what it would take
+- [Other boards](#other-boards): what a port would need
 - [When it goes wrong](#when-it-goes-wrong)
 
 ## Without the device
 
-The app's core is plain C with no hardware in it. A small program feeds it motion, touches and a script, and films what it draws.
+You can run the app on a computer and watch a film of it. A small program plays a script of shakes and touches to the same C code that runs on the device, and records what it draws and the sounds it makes.
 
-**You need** a Mac or Linux, Git, a C compiler and ffmpeg.
+You need a Mac or Linux computer, Git, a C compiler and ffmpeg.
 
 | | |
 |---|---|
@@ -25,7 +25,7 @@ tools/preview.sh
 
 It prints what she is doing as it goes, and then the path of the film: `build/preview/heard.mp4`, 16 seconds, with sound. `preview.mp4` beside it is the same without sound. It uses `art/starter.pak`, a smaller set of artwork that comes with the repository. The starter leaves out the close-ups, the hanging and a few moves, and its pictures are a little rougher.
 
-**Your own script.** Give a pack, a folder and a script:
+To play a script of your own, give it a pack, a folder and the script:
 
 ```bash
 tools/preview.sh art/starter.pak build/stroke < tools/readme/films/stroke.txt
@@ -45,20 +45,20 @@ A script is a list of times and commands. This one starts her furry, strokes her
 
 `shot` needs Python with numpy and Pillow. All the commands are at the top of [`tools/preview.c`](../tools/preview.c), and there are more scripts in [`tools/films`](../tools/films) and [`tools/readme/films`](../tools/readme/films). Those that use `visit`, or roll past a corner, need the full pack.
 
-**With the device drawn round it,** as on the front page. This needs Python with numpy and Pillow:
+To draw the device around the film, as on the front page, you need Python with numpy and Pillow:
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python3 tools/film.py build/preview build/preview/in-a-hand.mp4
 ```
 
-**The tests.** 28 of them, with address and undefined-behaviour checks. They need CMake as well as the Python above (`brew install cmake`, or `sudo apt install cmake`), and take about a minute the first time:
+There are 28 tests, which run with address and undefined-behaviour checks. They need CMake as well as the Python above (`brew install cmake`, or `sudo apt install cmake`), and take about a minute the first time:
 
 ```bash
 tools/test.sh
 ```
 
-Tried on a Mac. The same steps run on Ubuntu in this repository's [checks](../.github/workflows/pr.yml).
+We wrote these steps on a Mac. The repository's [checks](../.github/workflows/pr.yml) run them on Ubuntu.
 
 ## On an ESP-Mosaico
 
@@ -80,7 +80,7 @@ The `git checkout` is the version this app was built with. Newer ones may work, 
 
 ### 2. ESP-IDF, at the commit the toolkit pins
 
-A released version will not do.
+The toolkit needs this exact commit, so a released version of ESP-IDF will not work.
 
 ```bash
 cd ~/esp
@@ -109,11 +109,11 @@ shasum -a 256 lebu-*.pak
 # 23f5ab592d2dd6064d0b30d864643bc3c05860a6a57ee9f80a19d9aab6b0683a  lebu-full.pak
 ```
 
-She is complete with the first alone. The second gives her the glass and the edge.
+The first file is enough to play with her. The second adds the licking and the hanging.
 
 ### 4. Build and install
 
-Your app replaces the one that is on the device. Vibe Mode, Espressif's own installer, stays.
+This replaces the app that is on the device. Vibe Mode, Espressif's own installer, stays.
 
 ```bash
 . ~/esp/esp-idf-mosaico/export.sh
@@ -151,11 +151,11 @@ It takes a minute or two. The app checks the file at its next start and swaps it
 
 ## What to try
 
-**In the LCD:** shake her. Tap the bone to feed her, the moon to send her to sleep.
+While she is in the LCD, shake her to get her out, tap the bone to feed her, or tap the moon to send her to sleep.
 
-**Loose blocks:** tilt as long as you like. Hold still for a second and a half and she gathers, or keep shaking and she snaps together.
+While she is in pieces, tilt her about for as long as you like. Hold still for a second and a half and she pulls herself together, or keep shaking and she does it faster.
 
-**Furry:**
+When she is furry:
 
 | You | She |
 |---|---|
@@ -172,17 +172,17 @@ It takes a minute or two. The app checks the file at its next start and swaps it
 | shake her | falls apart, and is thrown about for as long as you shake |
 | press and hold on her | goes back into the LCD |
 
-**The AI button:** a short press puts her back in the LCD. Hold it for two seconds and she runs through everything by herself, over and over, until you touch her.
+A short press of the AI button puts her back in the LCD. If you hold it for two seconds she goes through all her tricks by herself, and repeats them until you touch her.
 
 ## Other boards
 
-It runs on the ESP-Mosaico and nothing else. Nobody has tried another board. This is what a port means, for somebody who would like to be first.
+ESPgotchi runs only on the ESP-Mosaico so far, and we do not know of anyone who has tried another board. If you would like to, this is what it involves.
 
-**What stays.** [`lebu_core`](../firmware/components/lebu_core): the dog, her physics, the drawing and the mixing of the sound. It is plain C that knows no hardware, and the desktop preview runs the same files.
+You can keep [`lebu_core`](../firmware/components/lebu_core), which holds the dog, her physics, the drawing and the mixing of the sound. It is plain C with no hardware in it, and the desktop preview runs the same files.
 
-**What you write again.** [`lebu_device`](../firmware/components/lebu_device) (motion, second core, decoder, sound, vibration, storage), [`lebu_app`](../firmware/components/lebu_app) (joins it to the screen and the touch), and [`firmware/shared`](../firmware/shared), Espressif's board support for the Mosaico.
+You would rewrite [`lebu_device`](../firmware/components/lebu_device) (motion, second core, decoder, sound, vibration, storage), [`lebu_app`](../firmware/components/lebu_app) (joins it to the screen and the touch), and [`firmware/shared`](../firmware/shared), Espressif's board support for the Mosaico.
 
-**What the core asks for:**
+The core needs this from a board:
 
 | | How much | Where that comes from |
 |---|---|---|
@@ -195,23 +195,23 @@ It runs on the ESP-Mosaico and nothing else. Nobody has tried another board. Thi
 | Motion | acceleration and turning speed, 100 times a second. Without the turning speed she cannot tell a shake from a tilt | the code |
 | Touch, speaker, microphone, vibration | touch for stroking, feeding and the rest. She can do without the others | the code |
 
-**Which chips look possible.** The left side is Espressif's data. The right side is an estimate, and nobody has tried it.
+We compared these chips. The middle column is Espressif's data, and the last is our estimate, which nobody has tested.
 
 | Chip | Espressif says | We would guess |
 |---|---|---|
 | ESP32-S31, the Mosaico's | two cores at 320 MHz, JPEG in hardware | it works |
-| [ESP32-P4](https://www.espressif.com/en/products/socs/esp32-p4) | two cores at up to 400 MHz, JPEG in hardware, 16 or 32 MB of PSRAM in the package | **the one to try.** All of her, with 32 MB. ESP-IDF drives its decoder through the same calls that `device_jpeg()` makes |
+| [ESP32-P4](https://www.espressif.com/en/products/socs/esp32-p4) | two cores at up to 400 MHz, JPEG in hardware, 16 or 32 MB of PSRAM in the package | the best candidate. With 32 MB there is room for all of her. ESP-IDF drives its decoder through the same calls that `device_jpeg()` makes |
 | [ESP32-S3](https://www.espressif.com/en/products/socs/esp32-s3) | two cores at 240 MHz, no JPEG hardware, up to 16 MB of PSRAM | the pixels and the blocks, perhaps. Not the fur as it is: [Espressif's software decoder](https://github.com/espressif/esp-adf-libs/tree/master/esp_new_jpeg) does 36 pictures a second at 480 × 320, about 28 ms each, before the transparency and before anything is drawn. The engine used here comes with board support for the ESP32-S3-BOX-3, whose screen is 320 × 240 |
 | ESP32, S2, C3, C5, C6, H2 | one core or an older one, no JPEG hardware, little or no PSRAM | no |
 
-**Where to start:**
+To start:
 
-1. Get the [preview](#without-the-device) running, so that you know what right looks like.
+1. Get the [preview](#without-the-device) running, so that you know how she should look.
 2. Read [`lebu_device.h`](../firmware/components/lebu_device/include/lebu_device.h). With [`lebu_sound.h`](../firmware/components/lebu_device/include/lebu_sound.h) it is the list of what you have to write, on two short pages. `lebu_app.c` shows how it is called.
 3. Begin with the pixel dog: a screen, `lebu_create()` with `art/starter.pak`, `lebu_tick()`, `lebu_draw()`. Then motion, and the blocks. Fur last.
 4. Before you go far, measure. [`lebu_bench`](../firmware/components/lebu_bench) draws the cubes, hairs and pictures behind the numbers in [measurements.md](measurements.md).
 
-If you try, [open an issue](../../../issues) and say how far you got, even if it is not far. A frame rate from a second chip would be worth having here.
+If you try, [open an issue](../../../issues) and tell us how far you got and what frame rate you measured.
 
 ## When it goes wrong
 
@@ -224,4 +224,4 @@ If you try, [open an issue](../../../issues) and say how far you got, even if it
 | she never comes to the glass | the full pack is not there, or is still loading | `tools/dev.sh log` should say `using /nand/lebu.pak` |
 | `preview: cc is missing` | no C compiler | see [what you need](#without-the-device) |
 
-More, for any app on this device: the [field guide](field-guide.md).
+The [field guide](field-guide.md) lists more problems, for any app on this device.

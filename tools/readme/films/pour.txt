@@ -1,4 +1,5 @@
 # Loose blocks, and the slow tilt from the real recording: right over to one side, then to the other.
+# say 0 Tilt her.
 0 state 1
 2.6 hand firmware/tests/recordings/hand.csv 28.9
 9.6 end
