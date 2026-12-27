@@ -1,6 +1,6 @@
 # How it was made
 
-By one person who directed AI models, over three days in December 2026. Raunaq Bose chose, tried every version by hand, and said no a great deal. The models wrote the code and made the model of the dog. Lebu is a real chihuahua, and lives with Raunaq Bose.
+By one person who directed AI models, over three days in December 2026. Raunaq Bose chose, tried every version by hand, and said no a great deal. The models wrote the code and made the model of the dog. Lebu is Raunaq Bose's real chihuahua.
 
 ## Who did what
 
@@ -53,6 +53,6 @@ Then her tongue. The first one hung below her chin and never pressed on anything
 - **Landing on her feet** the moment a shake ended was made for good reasons, and she stood up in the middle of it.
 
 ### Being wrong with good numbers
-Twice, every measurement was green, and the person holding the device said that something was wrong. Both times that was right. In one case the frame rate was perfect, the pictures inside the frames were late, and nobody was counting those. Another time the shake detector passed every test, and missed every shake of the only hand that mattered: the tests used invented recordings.
+Twice, every measurement was green, and the person holding the device said that something was wrong. Both times that was right. In one case the frame rate was perfect, the pictures inside the frames were late, and nobody was counting those. Another time the shake detector passed every test, and missed every natural and every gentle shake of the only hand that mattered: the tests used invented recordings.
 
 So: if somebody sees it, it is there. Then find out what the test was measuring instead.
