@@ -23,7 +23,7 @@ Lebu is a virtual pet based on a real chihuahua, and she lives in a little scree
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/sneeze-still.webp"><img src="docs/pictures/sneeze.webp" width="32%" alt="Boop her nose: she sneezes and mists the glass."></picture>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/treat-still.webp"><img src="docs/pictures/treat.webp" width="32%" alt="Give a treat: two taps beside her, and she catches a small bone in the air."></picture>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/sleep-still.webp"><img src="docs/pictures/sleep.webp" width="32%" alt="Tuck her in: a swipe down beside her, and she turns round, curls up and mists the glass with her breath."></picture>
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/look-at-you-still.webp"><img src="docs/pictures/look-at-you.webp" width="32%" alt="Turn her away: the screen turns left and right, and her eyes stay on you."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/look-at-you-still.webp"><img src="docs/pictures/look-at-you.webp" width="32%" alt="She watches you: the screen turns left and right, and her eyes stay on you."></picture>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/hang-still.webp"><img src="docs/pictures/hang.webp" width="32%" alt="Turn her over: upside down, she hangs from the frame by her claws."></picture>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/corners-still.webp"><img src="docs/pictures/corners.webp" width="32%" alt="Tilt her: she slides into the low corner and peeks over the edge."></picture>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/shake-out-still.webp"><img src="docs/pictures/shake-out.webp" width="32%" alt="Shake her out: the pixel dog tumbles round her LCD, bursts out of it and falls to pieces."></picture>
@@ -39,7 +39,7 @@ She also gives you her paw, spins, and [does a few other things](docs/run-it.md#
 <p align="center">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/pictures/dogs-still.webp">
-  <img src="docs/pictures/dogs.webp" width="270" alt="Four dogs tilt their heads together: Lebu, who is black and white with long hair on her ears; a caramel dog with hanging ears; a white one with black patches and tan eyebrows; a grey, wiry one with a beard.">
+  <img src="docs/pictures/dogs.webp" width="400" alt="Four dogs tilt their heads together: Lebu, who is black and white with long hair on her ears; a caramel dog with hanging ears; a white one with black patches and tan eyebrows; a grey, wiry one with a beard.">
 </picture>
 </p>
 
@@ -72,4 +72,4 @@ The guides cover [changing her](docs/make-it-yours.md) looks, sounds and moves, 
 
 The code is open source under [Apache-2.0](LICENSE), and you may sell what you build with it. Lebu, her films and her sounds are [CC BY-NC-SA 4.0](LICENSE-ARTWORK), so share and remix them with credit, but please don't sell her. [Which file is which](LICENSING.md).
 
-Made by [Raunaq Bose](https://x.com/yungbose) with a lot of help from AI models. Espressif makes the ESP-Mosaico and has no part in this. Inspired by the virtual pets of the 1990s.
+Made by [Raunaq Bose](https://x.com/yungbose) with two AI models: GPT-6.3 Astra wrote most of the engine, and Claude Opus 5.6 modelled Lebu from photos and put it all together. Espressif makes the ESP-Mosaico and has no part in this. Inspired by the virtual pets of the 1990s.

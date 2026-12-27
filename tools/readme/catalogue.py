@@ -9,7 +9,7 @@ LOOPS = [
     ('sneeze', 'Boop her nose: she sneezes and mists the glass.'),
     ('treat', 'Give a treat: two taps beside her, and she catches a small bone in the air.'),
     ('sleep', 'Tuck her in: a swipe down beside her, and she turns round, curls up and mists the glass with her breath.'),
-    ('look-at-you', 'Turn her away: the screen turns left and right, and her eyes stay on you.'),
+    ('look-at-you', 'She watches you: the screen turns left and right, and her eyes stay on you.'),
     ('hang', 'Turn her over: upside down, she hangs from the frame by her claws.'),
     ('corners', 'Tilt her: she slides into the low corner and peeks over the edge.'),
     ('shake-out', 'Shake her out: the pixel dog tumbles round her LCD, bursts out of it and falls to pieces.'),
